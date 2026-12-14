@@ -11,13 +11,24 @@
 @media(max-width:1250px){.dashboard-grid{grid-template-columns:minmax(0,1fr) 280px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-grid{grid-template-columns:1fr 1fr}.motivation{grid-column:1/-1}.brand{min-width:250px}.profile div:not(.avatar){display:none}}
 @media(max-width:950px){.topbar{padding:0 14px;gap:12px}.brand{min-width:auto}.brand-name{font-size:20px}.searchbar{display:none}.layout{grid-template-columns:1fr}.sidebar{position:fixed;top:82px;bottom:0;left:0;width:250px;z-index:20;transform:translateX(-105%);transition:transform .22s;box-shadow:15px 0 30px #0008}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-block}.main{padding:12px}.dashboard-grid{grid-template-columns:1fr}.right-column{display:grid;grid-template-columns:1fr 1fr}.market-panel{grid-row:span 2}.tool-layout{grid-template-columns:1fr}.hero{min-height:290px}.hero .quote{display:none}.hero-copy{max-width:70%}.ai-visual{right:1%;width:34%;opacity:.8}}
 @media(max-width:600px){.topbar{height:68px}.layout{min-height:calc(100vh - 68px)}.sidebar{top:68px}.brand-mark{font-size:29px}.brand-name{font-size:17px}.top-actions{gap:7px}.profile{display:none}.main{padding:9px}.hero{min-height:310px;padding:20px;background-position:center}.hero-copy{max-width:100%;padding-right:0}.ai-visual{right:-5%;width:54%;opacity:.28}.hero:before{opacity:.2}.hero h1{font-size:27px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.feature-card{padding:12px;min-height:164px}.feature-card h3{font-size:13px}.feature-card p{font-size:11px}.feature-icon{width:42px;height:42px}.bottom-grid{grid-template-columns:1fr}.motivation{grid-column:auto}.right-column{grid-template-columns:1fr}.market-panel{grid-row:auto}.two-col{grid-template-columns:1fr}.section-title h1{font-size:22px}.section-title{flex-direction:column}.profile{display:none}}
+
+/* Movie + Video Studio additions */
+.studio-hero{border:1px solid #1b5da2;border-radius:16px;padding:20px;background:linear-gradient(120deg,#0b2e62,#06152f);margin-bottom:14px}
+.studio-hero h2{margin:0 0 8px}.studio-hero p{color:#c4dcfa;line-height:1.6;margin:0;max-width:760px}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:14px}
+.studio-status{display:inline-flex;align-items:center;gap:7px;border:1px solid #8b6a2b;background:#30250e;color:#ffd98b;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:700}
+.studio-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#f5bd4f}
+.studio-checklist{display:grid;gap:9px;margin-top:12px}.studio-checklist div{padding:10px 12px;border:1px solid #17416f;border-radius:10px;background:#06172e;color:#c5daf4;font-size:12px;line-height:1.5}
+.studio-output{min-height:170px}.platform-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.platform-picks label{display:flex;gap:8px;align-items:center;border:1px solid #1b4678;background:#06172e;padding:11px;border-radius:10px;color:#d7eaff}
+@media(max-width:750px){.studio-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header class="topbar">
   <button class="icon-btn mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
-  <div class="brand"><div class="brand-mark">♛</div><div class="brand-name">GuptarFam AI</div></div>
+  <div class="brand"><div class="brand-mark">✦</div><div class="brand-name">GuptarFam AI</div></div>
   <label class="searchbar">⌕ <input id="globalSearch" placeholder="Search anything... (e.g. create content, analyse markets, build a plan)" aria-label="Search dashboard"></label>
   <div class="top-actions">
     <button class="icon-btn" id="notificationBtn" title="Notifications">♧</button>
@@ -29,6 +40,9 @@
   <button class="nav-button active" data-page="home"><span class="nav-icon">⌂</span> Home</button>
   <button class="nav-button" data-page="assistant"><span class="nav-icon">✦</span> AI Assistant</button>
   <button class="nav-button" data-page="content"><span class="nav-icon">✎</span> Content Studio</button>
+  <button class="nav-button" data-page="movies"><span class="nav-icon">🎬</span> AI Movie Studio</button>
+  <button class="nav-button" data-page="videos"><span class="nav-icon">▶</span> AI Video Studio</button>
+  <button class="nav-button" data-page="publishing"><span class="nav-icon">▣</span> Social Publishing</button>
   <button class="nav-button" data-page="markets"><span class="nav-icon">↗</span> Forex & Crypto</button>
   <button class="nav-button" data-page="email"><span class="nav-icon">✉</span> Email Centre</button>
   <button class="nav-button" data-page="business"><span class="nav-icon">◈</span> Business Hub</button>
@@ -47,7 +61,7 @@
 <div class="dashboard-grid">
 <div class="main-column">
   <section class="hero">
-    <div class="hero-copy"><div class="eyebrow">♛ AI AGENCY</div><h1>Welcome back,<br>Savage, My Creator 👑</h1><p>Your AI Command Centre is ready.</p><p>Build your AI agency, create content, develop business ideas and explore market research.</p><button class="primary-btn" onclick="navigate('assistant')">Let's Get Started&nbsp; →</button></div>
+    <div class="hero-copy"><div class="eyebrow">♛ AI AGENCY</div><h1>Welcome to<br>GuptarFam AI</h1><p>Your AI Command Centre is ready.</p><p>Build your AI agency, create content, develop business ideas and explore market research.</p><button class="primary-btn" onclick="navigate('assistant')">Let's Get Started&nbsp; →</button></div>
     <div class="ai-visual" role="img" aria-label="Futuristic GuptarFam AI assistant robot illustration">
       <svg viewBox="0 0 320 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs><linearGradient id="botMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1fbff"/><stop offset=".35" stop-color="#8cbbe9"/><stop offset=".72" stop-color="#254f91"/><stop offset="1" stop-color="#071a3e"/></linearGradient><linearGradient id="botGlass" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#0c2a5c"/><stop offset=".55" stop-color="#07152e"/><stop offset="1" stop-color="#1465b5"/></linearGradient><radialGradient id="botGlow"><stop stop-color="#29d9ff" stop-opacity=".7"/><stop offset="1" stop-color="#087cff" stop-opacity="0"/></radialGradient></defs>
@@ -67,6 +81,9 @@
     <article class="feature-card" onclick="navigate('content')"><div class="feature-icon">✎</div><h3>Content Studio</h3><p>Create posts, scripts, images and more.</p><span class="card-arrow">→</span></article>
     <article class="feature-card" onclick="navigate('markets')"><div class="feature-icon">↗</div><h3>Forex & Crypto</h3><p>Market overview, analysis and insights.</p><span class="card-arrow">→</span></article>
     <article class="feature-card" onclick="navigate('email')"><div class="feature-icon">✉</div><h3>Email Centre</h3><p>Manage email drafts, replies and leads.</p><span class="card-arrow">→</span></article>
+    <article class="feature-card" onclick="navigate('movies')"><div class="feature-icon">🎬</div><h3>AI Movie Studio</h3><p>Invent original movie concepts and build connected episodic stories.</p><span class="card-arrow">→</span></article>
+    <article class="feature-card" onclick="navigate('videos')"><div class="feature-icon">▶</div><h3>AI Video Studio</h3><p>Create standalone video concepts, scripts and production plans.</p><span class="card-arrow">→</span></article>
+    <article class="feature-card" onclick="navigate('publishing')"><div class="feature-icon">▣</div><h3>Social Publishing</h3><p>Prepare approved content for TikTok, Facebook, Instagram and YouTube.</p><span class="card-arrow">→</span></article>
     <article class="feature-card" onclick="navigate('business')"><div class="feature-icon">♢</div><h3>Business Hub</h3><p>Business ideas, planning and strategies.</p><span class="card-arrow">→</span></article>
     <article class="feature-card" onclick="navigate('automation')"><div class="feature-icon">⚙</div><h3>Automation Lab</h3><p>Plan automations and boost productivity.</p><span class="card-arrow">→</span></article>
 
@@ -96,6 +113,53 @@
 <section class="page" id="page-content">
 <div class="section-title"><div><h1>Content Studio</h1><p>Turn a niche and an idea into content you can review and publish.</p></div></div>
 <div class="tool-layout"><div class="form-panel"><h2>Content Creator</h2><div class="field"><label>Platform</label><select id="contentPlatform"><option>YouTube</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>LinkedIn</option><option>Multiple platforms</option></select></div><div class="field"><label>Content type</label><select id="contentType"><option>5 content ideas</option><option>Short video script</option><option>Long YouTube script</option><option>Social media caption</option><option>Carousel post</option><option>Video title and description</option><option>Thumbnail concept</option><option>30-day content strategy</option></select></div><div class="field"><label>Your niche / topic</label><input id="contentNiche" placeholder="e.g. South African personal finance, gaming, Amapiano"></div><div class="field"><label>Tone / audience (optional)</label><input id="contentTone" placeholder="e.g. funny, beginner-friendly, young South Africans"></div><div class="field"><label>Extra instructions (optional)</label><textarea id="contentExtra" placeholder="What should the content include?"></textarea></div><button class="primary-btn" id="generateContent">✦ Generate content</button><div class="output-box"><div class="result" id="contentOutput"></div></div><div class="toolbar" style="margin-top:10px"><button class="secondary-btn" onclick="copyOutput('contentOutput')">Copy result</button><button class="secondary-btn" onclick="downloadOutput('contentOutput','guptarfam-content.txt')">Download result</button></div></div><aside class="form-panel"><h2>Creator Workflow</h2><div class="status-note">1. Generate ideas.<br>2. Choose your favourite.<br>3. Create the script and caption.<br>4. Review and edit.<br>5. Publish manually until an official platform connection is set up.</div><h2 style="margin-top:22px">Approval checkpoint</h2><p style="color:var(--muted);line-height:1.7">No post is automatically published from this page. The generated text is a draft for you to approve. Direct publishing needs platform API access and authorization.</p></aside></div>
+</section>
+
+<!-- AI MOVIE STUDIO -->
+<section class="page" id="page-movies">
+ <div class="section-title"><div><h1>AI Movie Studio</h1><p>Create original cinematic movie series with connected episodes and consistent characters.</p></div><span class="studio-status">Production provider not connected</span></div>
+ <div class="studio-hero"><h2>From an original idea to a complete series</h2><p>The AI can develop concepts, story worlds, characters, episode outlines and scripts. Every series is limited to 1–30 episodes. You approve the concept before production and the finished episodes before publishing.</p></div>
+ <div class="studio-grid">
+  <div class="form-panel"><h2>Generate original movie ideas</h2>
+   <div class="field"><label>Genre</label><select id="movieGenre"><option>Surprise me — any genre</option><option>Billionaire and family drama</option><option>Crime, action and suspense</option><option>Romance and betrayal</option><option>Fantasy and supernatural</option><option>Thriller and mystery</option><option>Science fiction</option><option>Comedy and drama</option></select></div>
+   <div class="field"><label>Number of episode parts (maximum 30)</label><select id="movieEpisodes"><option>5</option><option>8</option><option selected>10</option><option>12</option><option>15</option><option>20</option><option>25</option><option>30</option></select></div>
+   <div class="field"><label>Creative direction (optional)</label><textarea id="movieDirection" placeholder="Optional mood, setting or story elements. Leave blank and let AI surprise you."></textarea></div>
+   <button class="primary-btn" id="generateMovieIdeas">✦ Generate original movie ideas</button>
+   <div class="output-box studio-output"><div class="result" id="movieOutput"></div></div>
+   <div class="toolbar" style="margin-top:10px"><button class="secondary-btn" onclick="copyOutput('movieOutput')">Copy ideas</button><button class="secondary-btn" id="saveMovieIdea">Save idea draft</button></div>
+  </div>
+  <aside class="form-panel"><h2>Movie production workflow</h2><div class="studio-checklist"><div><b>1. Trend research</b><br>Study broad genre patterns and audience interests; never copy protected stories or characters.</div><div><b>2. Your approval</b><br>You choose and approve an original concept.</div><div><b>3. Story development</b><br>Build the story bible, cast, character references and connected episode scripts.</div><div><b>4. Video production</b><br>Generate scenes, voices, music, subtitles, edits and cinematic renders.</div><div><b>5. Final approval</b><br>You review the completed episodes before any upload.</div></div><p class="notice">Actual cinematic video rendering, voice generation and scheduled publishing still need video-provider and social-platform integrations. This page currently creates text drafts through your AI chat Worker.</p>
+  </aside>
+ </div>
+</section>
+
+<!-- AI VIDEO STUDIO -->
+<section class="page" id="page-videos">
+ <div class="section-title"><div><h1>AI Video Studio</h1><p>Create standalone videos that are not part of a movie series.</p></div><span class="studio-status">Video rendering not connected</span></div>
+ <div class="studio-hero"><h2>Short-form, long-form and promotional videos</h2><p>Generate video concepts and scripts for Reels, Shorts, TikTok, YouTube videos, business adverts, product promotions, entertainment and more.</p></div>
+ <div class="studio-grid">
+  <div class="form-panel"><h2>Create a video brief</h2>
+   <div class="field"><label>Video type</label><select id="videoType"><option>Surprise me — choose a strong idea</option><option>TikTok / Reel / YouTube Short</option><option>Long YouTube video</option><option>Business promotional advert</option><option>Product advertisement</option><option>Motivational / entertainment</option><option>Explainer / how-to</option><option>Music or visual montage</option></select></div>
+   <div class="field"><label>Topic, product or business (optional)</label><input id="videoTopic" placeholder="Leave blank for an automatically generated idea"></div>
+   <div class="field"><label>Video length</label><select id="videoLength"><option>15–30 seconds</option><option selected>30–60 seconds</option><option>1–3 minutes</option><option>5–10 minutes</option><option>10–20 minutes</option></select></div>
+   <div class="field"><label>Visual style</label><select id="videoStyle"><option>Realistic cinematic live action</option><option>Professional commercial</option><option>Documentary style</option><option>Fast-paced social media edit</option><option>Clean motion graphics</option></select></div>
+   <div class="field"><label>Extra instructions (optional)</label><textarea id="videoDirection" placeholder="Audience, tone, language, call to action, visual details..."></textarea></div>
+   <button class="primary-btn" id="generateVideoBrief">✦ Generate video idea and script</button>
+   <div class="output-box studio-output"><div class="result" id="videoOutput"></div></div>
+   <div class="toolbar" style="margin-top:10px"><button class="secondary-btn" onclick="copyOutput('videoOutput')">Copy script</button><button class="secondary-btn" id="saveVideoDraft">Save video draft</button></div>
+  </div>
+  <aside class="form-panel"><h2>Video creation tools</h2><div class="studio-checklist"><div><b>Idea and script</b><br>Hooks, narration, scene-by-scene storyboard and call to action.</div><div><b>Visual production</b><br>Live-action scenes, AI presenters, product shots or motion graphics.</div><div><b>Audio</b><br>Voiceovers, dialogue, music and sound effects.</div><div><b>Finishing</b><br>Subtitles, edits, aspect ratios, captions and thumbnails.</div><div><b>Review</b><br>Check quality and approve before publishing.</div></div><p class="notice">This dashboard can currently draft the creative brief and script. It cannot render a video file until a video-generation service is connected and configured.</p></aside>
+ </div>
+</section>
+
+<!-- SOCIAL PUBLISHING -->
+<section class="page" id="page-publishing">
+ <div class="section-title"><div><h1>Social Media Control Centre</h1><p>Prepare content for all four dedicated AI media accounts.</p></div><span class="studio-status">Publishing APIs not connected</span></div>
+ <div class="studio-hero"><h2>One publishing hub. Four platforms.</h2><p>Movie episodes and standalone videos will be prepared for TikTok, Facebook, Instagram and YouTube. Nothing should publish without your final approval.</p></div>
+ <div class="two-col">
+  <div class="form-panel"><h2>Choose publishing channels</h2><div class="platform-picks"><label><input type="checkbox" checked disabled> TikTok</label><label><input type="checkbox" checked disabled> Facebook</label><label><input type="checkbox" checked disabled> Instagram</label><label><input type="checkbox" checked disabled> YouTube</label></div><div class="field"><label>Content type</label><select id="publishContentType"><option>Movie episode</option><option>Standalone video</option><option>YouTube long-form video</option><option>Trailer / teaser</option></select></div><div class="field"><label>Caption / publishing notes</label><textarea id="publishNotes" placeholder="Add a caption, series title, episode number or notes..."></textarea></div><div class="status-note">Publishing schedule target: 5–10 approved episodes/videos per day, spread across 2–3 series where appropriate. Actual posting limits and formats depend on each platform's approved API and account permissions.</div></div>
+  <div class="form-panel"><h2>Approval and connection status</h2><div class="studio-checklist"><div><b>Idea approval</b><br>Required before movie or video production begins.</div><div><b>Finished content approval</b><br>Required before scheduling or publishing.</div><div><b>YouTube</b><br>Shorts, long-form uploads, titles, thumbnails and series playlists where supported.</div><div><b>TikTok, Facebook and Instagram</b><br>Short-form publishing, captions and performance tracking where API access permits.</div></div><p class="notice">The connected dashboard email is intended for ready-for-review alerts and publishing confirmations: kingsvg83@gmail.com. Notifications are not yet configured by this front-end update.</p></div>
+ </div>
 </section>
 
 <!-- MARKETS -->
@@ -138,7 +202,7 @@
 <!-- PROJECTS / SETTINGS -->
 <section class="page" id="page-projects">
 <div class="section-title"><div><h1>Projects & Settings</h1><p>Manage your assistant connection and see what this dashboard supports.</p></div></div>
-<div class="two-col"><div class="form-panel"><h2>AI connection</h2><div class="field"><label>Cloudflare Worker chat endpoint</label><input id="endpointInput" value="https://royal-sun-2085.kingsvg83.workers.dev/chat"></div><button class="primary-btn" id="saveEndpoint">Save endpoint</button><button class="secondary-btn" id="testConnection" style="margin-left:6px">Test connection</button><p class="notice">Endpoint is saved in this browser. Do not place secret API keys in this public HTML file. Keep provider keys on your server/Worker.</p><div class="output-box"><div class="result" id="connectionOutput"></div></div></div><div class="form-panel"><h2>Feature connection status</h2><div class="status-note">AI chat: connects to your configured Worker endpoint.<br>Friendly male-style voice: uses a suitable English voice available in your browser, if supported.<br>Content, business, email and planning: AI-generated drafts via chat endpoint.<br>Live prices and news: not connected.<br>Social publishing: not connected.<br>Email sending/inbox: not connected.<br>Forex broker/MT5 execution: not connected.<br>Background automation: not connected.</div></div></div>
+<div class="two-col"><div class="form-panel"><h2>AI connection</h2><div class="field"><label>Cloudflare Worker chat endpoint</label><input id="endpointInput" value="https://royal-sun-2085.kingsvg83.workers.dev/chat"></div><button class="primary-btn" id="saveEndpoint">Save endpoint</button><button class="secondary-btn" id="testConnection" style="margin-left:6px">Test connection</button><p class="notice">Endpoint is saved in this browser. Do not place secret API keys in this public HTML file. Keep provider keys on your server/Worker.</p><div class="output-box"><div class="result" id="connectionOutput"></div></div></div><div class="form-panel"><h2>Feature connection status</h2><div class="status-note">AI chat: connects to your configured Worker endpoint.<br>Friendly male-style voice: uses a suitable English voice available in your browser, if supported.<br>Content, business, email and planning: AI-generated drafts via chat endpoint.<br>Live prices and news: not connected.<br>Movie/video rendering: not connected; studio drafts use the AI chat endpoint.<br>Social publishing: not connected; TikTok, Facebook, Instagram and YouTube APIs need authorisation.<br>Email notifications: planned for kingsvg83@gmail.com, not configured by this front-end update.<br>Email sending/inbox: not connected.<br>Forex broker/MT5 execution: not connected.<br>Background automation: not connected.</div></div></div>
 </section>
 <div class="footer">© 2026 Fhatuwani Muungulwa · GuptarFam AI. All rights reserved.</div>
 </main>
@@ -172,7 +236,7 @@ let recognition = null;
 let isListening = false;
 let toastTimer = null;
 let chatHistory = [];
-const pageTitles = {home:"Home",assistant:"AI Assistant",content:"Content Studio",markets:"Forex & Crypto",email:"Email Centre",business:"Business Hub",automation:"Automation Lab",news:"News & Trends",planner:"Tasks & Planner",projects:"Projects & Settings"};
+const pageTitles = {home:"Home",assistant:"AI Assistant",content:"Content Studio",movies:"AI Movie Studio",videos:"AI Video Studio",publishing:"Social Publishing",markets:"Forex & Crypto",email:"Email Centre",business:"Business Hub",automation:"Automation Lab",news:"News & Trends",planner:"Tasks & Planner",projects:"Projects & Settings"};
 
 function byId(id){return document.getElementById(id)}
 function showToast(message){const toast=byId("toast");if(!toast)return;toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2800)}
@@ -191,7 +255,7 @@ document.querySelectorAll(".nav-button").forEach(button=>button.addEventListener
 document.querySelectorAll(".feature-card[onclick]").forEach(card=>card.setAttribute("role","button"));
 byId("mobileMenu").addEventListener("click",()=>byId("sidebar").classList.toggle("open"));
 byId("notificationBtn").addEventListener("click",()=>showToast("You're all caught up, Savage."));
-byId("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){const q=e.target.value.toLowerCase();const pages=[["assistant",["assistant","chat","ask","jarvis"]],["content",["content","youtube","instagram","post","script"]],["markets",["forex","crypto","gold","market","xauusd"]],["email",["email","mail","reply"]],["business",["business","plan","agency"]],["automation",["automation","workflow"]],["news",["news","trend"]],["planner",["task","calendar","planner"]],["projects",["project","setting"]]];const match=pages.find(p=>p[1].some(word=>q.includes(word)));if(match)navigate(match[0]);else navigate("assistant");byId("chatInput").value=e.target.value;byId("globalSearch").value="";if(!match)sendChat()}});
+byId("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){const q=e.target.value.toLowerCase();const pages=[["assistant",["assistant","chat","ask","jarvis"]],["movies",["movie","film","series","episode"]],["videos",["video","reel","short","advert"]],["publishing",["publish","social","tiktok","facebook","instagram","youtube"]],["content",["content","post","script"]],["markets",["forex","crypto","gold","market","xauusd"]],["email",["email","mail","reply"]],["business",["business","plan","agency"]],["automation",["automation","workflow"]],["news",["news","trend"]],["planner",["task","calendar","planner"]],["projects",["project","setting"]]];const match=pages.find(p=>p[1].some(word=>q.includes(word)));if(match)navigate(match[0]);else navigate("assistant");byId("chatInput").value=e.target.value;byId("globalSearch").value="";if(!match)sendChat()}});
 
 function addActivity(title,detail="Just now"){
  const list=byId("activityList");const item=document.createElement("div");item.className="activity-item";
@@ -317,6 +381,28 @@ document.querySelectorAll("[data-market]").forEach(b=>b.addEventListener("click"
 
 byId("saveEndpoint").addEventListener("click",()=>{const endpoint=byId("endpointInput").value.trim();if(!/^https:\/\/.+\/chat\/?$/i.test(endpoint)){showToast("Enter a valid HTTPS Worker URL ending in /chat.");return}AI_ENDPOINT=endpoint;localStorage.setItem("gf_ai_endpoint",endpoint);showToast("AI endpoint saved on this device.")});
 byId("testConnection").addEventListener("click",async()=>{byId("connectionOutput").textContent="Testing chat endpoint…";try{const reply=await askAI("Reply with exactly: GuptarFam AI connection test successful.");byId("connectionOutput").textContent="Connection successful.\n\n"+reply;showToast("AI connection successful.")}catch(e){byId("connectionOutput").textContent="Connection test failed.\n"+e.message+"\n\nConfirm your Worker URL, CORS settings and that POST /chat is enabled.";showToast("Connection test failed.")}});
+
+function saveStudioDraft(type,outputId){
+ const content=byId(outputId)?.textContent?.trim();
+ if(!content){showToast("Generate a draft first.");return}
+ let drafts=[];try{drafts=JSON.parse(localStorage.getItem("gf_studio_drafts")||"[]")}catch(e){}
+ if(!Array.isArray(drafts))drafts=[];
+ drafts.unshift({type,content,createdAt:new Date().toISOString(),status:"Draft — awaiting your review"});
+ localStorage.setItem("gf_studio_drafts",JSON.stringify(drafts.slice(0,50)));
+ addActivity(type+" draft saved locally","Awaiting review");
+ showToast("Draft saved on this device. No video was rendered or published.");
+}
+byId("generateMovieIdeas").addEventListener("click",()=>{
+ const count=Math.max(1,Math.min(30,Number(byId("movieEpisodes").value)||10));
+ const prompt="Act as the original-content development team for GuptarFam AI Movie Studio. Automatically invent 3 distinct, highly engaging and ORIGINAL live-action cinematic short-drama series concepts. Genre preference: "+byId("movieGenre").value+". Proposed episode count for each concept: "+count+" (hard maximum 30). Optional creative direction: "+(byId("movieDirection").value.trim()||"None; surprise me with fresh ideas.")+". For each provide: title, genre, one-line hook, synopsis, main original characters, emotional stakes, first-episode opening hook, season mystery/twist, ending/cliffhanger strategy, and a concise cinematic poster concept. Build connected story arcs, not random clips. Avoid copying existing movies, dramas, characters, scripts, distinctive plots or dialogue. Make the concepts suitable for 1–2 minute episodes and consistent realistic live-action production. Do not claim to have rendered video or researched live trends.";
+ runTool(prompt,"movieOutput");
+});
+byId("saveMovieIdea").addEventListener("click",()=>saveStudioDraft("Movie series concept","movieOutput"));
+byId("generateVideoBrief").addEventListener("click",()=>{
+ const prompt="Act as GuptarFam AI Video Studio. Create one strong, original standalone video concept and a production-ready script. Video type: "+byId("videoType").value+". Topic/product/business: "+(byId("videoTopic").value.trim()||"None; invent an engaging topic")+". Length: "+byId("videoLength").value+". Visual style: "+byId("videoStyle").value+". Extra direction: "+(byId("videoDirection").value.trim()||"None")+". Include title, audience, first 2-second hook, scene-by-scene visual directions with approximate timings, spoken dialogue or voiceover, on-screen text, sound/music direction, ending/call to action, caption, hashtags and thumbnail concept. Make it suitable for the selected platform format. Do not claim to have generated a rendered video file.";
+ runTool(prompt,"videoOutput");
+});
+byId("saveVideoDraft").addEventListener("click",()=>saveStudioDraft("Standalone video","videoOutput"));
 
 function init(){
  byId("endpointInput").value=AI_ENDPOINT;
