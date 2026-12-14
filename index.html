@@ -304,17 +304,12 @@ function showToast(message){const toast=byId("toast");if(!toast)return;toast.tex
 function navigate(page){
   const target=byId("page-"+page);
   if(!target){showToast("That section could not be found.");return}
-  // Save in three places: browser storage, the URL query, and the URL hash.
-  // The query parameter survives a normal reload even if browser storage is blocked.
+  // Persist the selected section. The URL fragment is the primary fallback
+  // because GitHub Pages preserves it across a normal browser refresh.
   try{localStorage.setItem("gf_last_page",page)}catch(error){}
   try{sessionStorage.setItem("gf_last_page",page)}catch(error){}
-  try{
-    const url=new URL(location.href);
-    url.searchParams.set("section",page);
-    url.hash="";
-    history.replaceState({section:page},"",url.pathname+url.search);
-  }catch(error){
-    try{history.replaceState({section:page},"",location.pathname+location.search+"#section="+encodeURIComponent(page))}catch(ignore){}
+  try{history.replaceState({section:page},"",location.pathname+location.search+"#section="+encodeURIComponent(page))}catch(error){
+    try{location.hash="section="+encodeURIComponent(page)}catch(ignore){}
   }
   document.querySelectorAll(".page").forEach(section=>section.classList.remove("active"));
   target.classList.add("active");
@@ -520,12 +515,12 @@ function init(){
  // Restore the selected section from the URL first, then session/local storage.
  let lastPage="home";
  try{
-   const queryPage=new URLSearchParams(location.search).get("section");
    const hashParams=new URLSearchParams(location.hash.replace(/^#/,""));
    const hashPage=hashParams.get("section");
+   const queryPage=new URLSearchParams(location.search).get("section");
    const sessionPage=sessionStorage.getItem("gf_last_page");
    const savedPage=localStorage.getItem("gf_last_page");
-   const candidate=queryPage||hashPage||sessionPage||savedPage;
+   const candidate=hashPage||queryPage||sessionPage||savedPage;
    if(candidate && byId("page-"+candidate))lastPage=candidate;
  }catch(error){}
  navigate(lastPage);
