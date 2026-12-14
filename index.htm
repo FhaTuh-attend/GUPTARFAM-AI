@@ -514,18 +514,7 @@ function init(){
  else setGmailStatus(false,savedGmailEmail,"Saved Gmail account. Reconnect to verify access and load the inbox.");
  if(gmailSession())refreshGmail();
  document.querySelectorAll(".goal input[type=checkbox]").forEach(cb=>cb.addEventListener("change",()=>cb.parentElement.classList.toggle("done",cb.checked)));
- // Restore the selected section from the URL first, then session/local storage.
- let lastPage="home";
- try{
-   const rawHash=decodeURIComponent(location.hash.replace(/^#/,""));
-   const hashPage=rawHash.startsWith("section=")?new URLSearchParams(rawHash).get("section"):rawHash;
-   const queryPage=new URLSearchParams(location.search).get("section");
-   const sessionPage=sessionStorage.getItem("gf_last_page");
-   const savedPage=localStorage.getItem("gf_last_page");
-   const candidate=hashPage||queryPage||sessionPage||savedPage;
-   if(candidate && byId("page-"+candidate))lastPage=candidate;
- }catch(error){}
- navigate(lastPage);
+ // Section routing is handled once, after all dashboard startup work completes.
 }
 // Restore the requested section BEFORE running optional integrations.
 function bootSectionRoute(){
@@ -546,9 +535,11 @@ function bootSectionRoute(){
   if(title)title.textContent=(typeof pageTitles!=="undefined"&&pageTitles[requested])||"GuptarFam AI";
   try{sessionStorage.setItem("gf_last_page",requested);localStorage.setItem("gf_last_page",requested)}catch(e){}
 }
-bootSectionRoute();
 window.addEventListener("hashchange",bootSectionRoute);
-try{init();}catch(startupError){console.error("GuptarFam AI optional startup error:",startupError);bootSectionRoute();}
+window.addEventListener("pageshow",bootSectionRoute);
+try{init();}catch(startupError){console.error("GuptarFam AI optional startup error:",startupError);}
+// Apply the URL route LAST so no startup routine can send the dashboard back Home.
+bootSectionRoute();
 </script>
 </body>
 </html>
