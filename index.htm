@@ -555,6 +555,9 @@ window.addEventListener("pageshow",bootSectionRoute);
 try{init();}catch(startupError){console.error("GuptarFam AI optional startup error:",startupError);}
 // Apply the URL route LAST so no startup routine can send the dashboard back Home.
 bootSectionRoute();
+// Keep the visible dashboard inbox fresh, and refresh immediately when the user returns.
+setInterval(()=>{if(document.visibilityState==="visible"&&gmailSession()&&!gmailBusy)refreshGmail();},5*60*1000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&gmailSession()&&!gmailBusy)refreshGmail();});
 </script>
 </body>
 </html>
