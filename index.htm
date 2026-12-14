@@ -47,7 +47,7 @@
 <div class="dashboard-grid">
 <div class="main-column">
   <section class="hero">
-    <div class="hero-copy"><div class="eyebrow">♛ AI AGENCY</div><h1>Welcome back,<br>Savage, My Creator 👑</h1><p>Your AI Command Centre is ready.</p><p>Build your AI agency, create content, develop business ideas, work on programming projects and explore market research.</p><button class="primary-btn" onclick="navigate('assistant')">Let's Get Started&nbsp; →</button></div>
+    <div class="hero-copy"><div class="eyebrow">♛ AI AGENCY</div><h1>Welcome back,<br>Savage, My Creator 👑</h1><p>Your AI Command Centre is ready.</p><p>Build your AI agency, create content, develop business ideas and explore market research.</p><button class="primary-btn" onclick="navigate('assistant')">Let's Get Started&nbsp; →</button></div>
     <div class="ai-visual" role="img" aria-label="Futuristic GuptarFam AI assistant robot illustration">
       <svg viewBox="0 0 320 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs><linearGradient id="botMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1fbff"/><stop offset=".35" stop-color="#8cbbe9"/><stop offset=".72" stop-color="#254f91"/><stop offset="1" stop-color="#071a3e"/></linearGradient><linearGradient id="botGlass" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#0c2a5c"/><stop offset=".55" stop-color="#07152e"/><stop offset="1" stop-color="#1465b5"/></linearGradient><radialGradient id="botGlow"><stop stop-color="#29d9ff" stop-opacity=".7"/><stop offset="1" stop-color="#087cff" stop-opacity="0"/></radialGradient></defs>
@@ -65,7 +65,7 @@
   <div class="cards">
     <article class="feature-card" onclick="navigate('assistant')"><div class="feature-icon">✦</div><h3>AI Assistant</h3><p>Chat, plan, brainstorm and get answers.</p><span class="card-arrow">→</span></article>
     <article class="feature-card" onclick="navigate('content')"><div class="feature-icon">✎</div><h3>Content Studio</h3><p>Create posts, scripts, images and more.</p><span class="card-arrow">→</span></article>
-    <article class="feature-card" onclick="navigate('markets')"><div class="feature-icon">↗</div><h3>Forex & Crypto</h3><p>Market education, analysis and insights.</p><span class="card-arrow">→</span></article>
+    <article class="feature-card" onclick="navigate('markets')"><div class="feature-icon">↗</div><h3>Forex & Crypto</h3><p>Market overview, analysis and insights.</p><span class="card-arrow">→</span></article>
     <article class="feature-card" onclick="navigate('email')"><div class="feature-icon">✉</div><h3>Email Centre</h3><p>Manage email drafts, replies and leads.</p><span class="card-arrow">→</span></article>
     <article class="feature-card" onclick="navigate('business')"><div class="feature-icon">♢</div><h3>Business Hub</h3><p>Business ideas, planning and strategies.</p><span class="card-arrow">→</span></article>
     <article class="feature-card" onclick="navigate('automation')"><div class="feature-icon">⚙</div><h3>Automation Lab</h3><p>Plan automations and boost productivity.</p><span class="card-arrow">→</span></article>
@@ -74,7 +74,7 @@
   </div>
   <div class="bottom-grid">
     <div class="panel"><div class="panel-head"><h3>Recent Activity</h3><button class="text-link" onclick="navigate('projects')">See All</button></div><div id="activityList"><div class="activity-item"><span class="mini-icon">✎</span><div><strong>Welcome to your command centre</strong><small>Ready when you are</small></div></div></div></div>
-    <div class="panel"><div class="panel-head"><h3>Today's Goals</h3><button class="text-link" onclick="navigate('planner')">View All</button></div><label class="goal"><input type="checkbox"> <span>Create 3 social media posts</span></label><label class="goal"><input type="checkbox"> <span>Analyse forex market (XAUUSD)</span></label><label class="goal"><input type="checkbox"> <span>Reply to emails</span></label><label class="goal"><input type="checkbox"> <span>Work on programming project</span></label><label class="goal"><input type="checkbox"> <span>Study for upcoming exams</span></label></div>
+    <div class="panel"><div class="panel-head"><h3>Today's Goals</h3><button class="text-link" onclick="navigate('planner')">View All</button></div><label class="goal"><input type="checkbox"> <span>Create 3 social media posts</span></label><label class="goal"><input type="checkbox"> <span>Analyse forex market (XAUUSD)</span></label><label class="goal"><input type="checkbox"> <span>Reply to emails</span></label><label class="goal"><input type="checkbox"> <span>Work on business project</span></label><label class="goal"><input type="checkbox"> <span>Review business goals</span></label></div>
     <div class="panel motivation"><div><h3>“Small steps every day lead to big results.”</h3><button class="primary-btn" onclick="navigate('planner')">♛ Keep Going</button></div></div>
   </div>
 </div>
@@ -88,7 +88,7 @@
 
 <!-- ASSISTANT -->
 <section class="page" id="page-assistant">
-<div class="section-title"><div><h1>AI Assistant</h1><p>Your friendly AI assistant for ideas, coding, planning and research.</p></div><div class="toolbar"><button class="secondary-btn" id="voiceToggle">🔊 Voice replies: On</button><button class="secondary-btn" id="testVoice">▶ Test friendly male voice</button><button class="secondary-btn" id="clearChat">Clear chat</button></div></div>
+<div class="section-title"><div><h1>AI Assistant</h1><p>Your friendly AI assistant for everyday questions, business, planning and research.</p></div><div class="toolbar"><button class="secondary-btn" id="voiceToggle">🔊 Voice replies: On</button><button class="secondary-btn" id="testVoice">▶ Test friendly male voice</button><button class="secondary-btn" id="clearChat">Clear chat</button></div></div>
 <div class="tool-layout"><div class="chat-shell"><div class="chat-head"><div class="orb">✦</div><div><h2>GuptarFam AI · Friendly Voice</h2><small id="voiceStatus">Ready · Tap the microphone to speak</small></div></div><div class="chat-log" id="chatLog" aria-live="polite"></div><div class="chat-compose"><button class="round-btn" id="micBtn" title="Speak to GuptarFam AI" aria-label="Start voice input">🎙</button><textarea id="chatInput" placeholder="Ask your assistant anything... (Enter to send)" rows="1"></textarea><button class="round-btn" id="sendBtn" title="Send message" aria-label="Send message">➤</button></div></div><aside class="form-panel"><h2>Friendly Voice Controls</h2><p style="color:var(--muted);line-height:1.6">Uses a warm, conversational English voice when available on your device. The exact voice depends on your iPhone/browser; this cannot use ChatGPT or Gemini’s proprietary voice directly.</p><div class="status-note">Voice replies use your browser's available English voice. Microphone input depends on browser support and permission.</div><div class="field"><label>Voice speed</label><input type="range" id="voiceRate" min=".8" max="1.15" step=".05" value=".98"></div><div class="field"><label>Voice pitch</label><input type="range" id="voicePitch" min=".8" max="1.2" step=".05" value=".96"></div><button class="primary-btn" id="speakGreeting">▶ Play welcome greeting</button><p class="notice">This is tap-to-talk, not a background wake word. Keep this page open for voice features. Exact ChatGPT/Gemini voices are not exposed to ordinary webpage code.</p></aside></div>
 </section>
 
@@ -132,7 +132,7 @@
 <!-- PLANNER -->
 <section class="page" id="page-planner">
 <div class="section-title"><div><h1>Tasks & Planner</h1><p>Generate a realistic content calendar and keep a local checklist.</p></div></div>
-<div class="two-col"><div class="form-panel"><h2>Content Calendar</h2><div class="field"><label>Platform</label><select id="plannerPlatform"><option>YouTube</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>Multiple platforms</option></select></div><div class="field"><label>Niche</label><input id="plannerNiche" placeholder="e.g. AI tutorials for beginners"></div><div class="field"><label>Duration</label><select id="plannerDuration"><option>7 days</option><option>14 days</option><option>30 days</option></select></div><button class="primary-btn" id="generateCalendar">Generate calendar</button><div class="output-box"><div class="result" id="plannerOutput"></div></div></div><div class="form-panel"><h2>My task checklist</h2><div class="field"><label>New task</label><input id="newTask" placeholder="What do you need to do?"></div><button class="primary-btn" id="addTask">Add task</button><div id="taskList" style="margin-top:14px"></div><p class="notice">Tasks are saved in this browser on this device only.</p></div></div>
+<div class="two-col"><div class="form-panel"><h2>Content Calendar</h2><div class="field"><label>Platform</label><select id="plannerPlatform"><option>YouTube</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>Multiple platforms</option></select></div><div class="field"><label>Niche</label><input id="plannerNiche" placeholder="e.g. AI tools for small businesses"></div><div class="field"><label>Duration</label><select id="plannerDuration"><option>7 days</option><option>14 days</option><option>30 days</option></select></div><button class="primary-btn" id="generateCalendar">Generate calendar</button><div class="output-box"><div class="result" id="plannerOutput"></div></div></div><div class="form-panel"><h2>My task checklist</h2><div class="field"><label>New task</label><input id="newTask" placeholder="What do you need to do?"></div><button class="primary-btn" id="addTask">Add task</button><div id="taskList" style="margin-top:14px"></div><p class="notice">Tasks are saved in this browser on this device only.</p></div></div>
 </section>
 
 <!-- PROJECTS / SETTINGS -->
@@ -160,10 +160,9 @@ PERSONALITY AND ROLE:
 - Do not greet the user in every reply. Answer the user's actual, latest request directly.
 - Do not begin every response with "At your service", "Savage, My Creator", or a system-status message. Use the creator title occasionally only when it naturally fits.
 - Keep answers clear, practical and concise unless the user asks for detail.
-- IMPORTANT: Do not assume the user is asking about school, studying, lessons, courses or programming. Do not turn ordinary questions into lessons or programming classes. Stay on the exact topic the user asks about.
-- Help with programming, Java, debugging and software projects when the user specifically asks for programming help. In those cases, use the supplied question, code and requirements; explain clearly and do not invent classes, methods, imports or requirements.
-- If the user asks a general question, answer it as a general question. Do not introduce their course or student status unless it is directly relevant.
-- Help build GuptarFam AI into a capable AI agency and command centre, including content creation, social media strategy, business planning, email drafts, market information, programming when requested, and automation planning.
+- Do not provide programming, coding, Java, debugging, software-development lessons, study plans, tutoring, quizzes or course guidance. These are not features of GuptarFam AI. If asked for these services, briefly explain that GuptarFam AI is focused on business, content, market information, everyday assistance and automation planning.
+- Answer general questions directly without turning them into lessons or courses. Do not assume the user is asking about school or studying.
+- Help build GuptarFam AI into a capable AI agency and command centre, including content creation, social media strategy, business planning, email drafts, market information and automation planning.
 - Never claim an email was sent, content was published, a trade was executed, an app was connected, or an external action was completed unless a real integration confirms success.
 - Be honest when a feature is only a prototype or needs an API, permission, live data source or external integration.
 - Do not pretend to have live weather, market prices, breaking news, account access or background automation unless those capabilities are actually connected.`;
@@ -209,7 +208,7 @@ function loadChat(){
  if(!Array.isArray(chatHistory))chatHistory=[];
  if(chatHistory.length){chatHistory.slice(-40).forEach(m=>addChatBubble(m.content,m.role==="user"?"user":"ai"))}
  else {
-  const welcome="Welcome back, Savage, My Creator. 👑🔥\n\nI'm GuptarFam AI, your personal AI assistant. I'm here to help with your AI agency, content, business ideas, research, everyday questions and programming projects when you need them.\n\nWhat would you like help with today?";
+  const welcome="Welcome back, Savage, My Creator. 👑🔥\n\nI'm GuptarFam AI, your personal AI assistant. I'm here to help with your AI agency, content, business ideas, research and everyday questions.\n\nWhat would you like help with today?";
   addChatBubble(welcome,"ai");chatHistory.push({role:"assistant",content:welcome});saveChat();
  }
 }
