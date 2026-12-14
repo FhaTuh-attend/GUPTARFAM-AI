@@ -429,13 +429,29 @@ byId("generateEmail").addEventListener("click",()=>{const details=byId("emailDet
 const GOOGLE_API_BASE="https://royal-sun-2085.kingsvg83.workers.dev";
 const GOOGLE_SESSION_KEY="gf_google_session",GOOGLE_EMAIL_KEY="gf_google_email";
 let gmailBusy=false;
-function gmailSession(){return localStorage.getItem(GOOGLE_SESSION_KEY)||""}
-function setGmailStatus(connected,email,message){const badge=byId("gmailConnectionBadge");badge.textContent=connected?"Connected":"Not connected";badge.className="email-pill "+(connected?"connected":"disconnected");byId("gmailConnectedAddress").textContent=email||"Not verified";byId("gmailConnectionText").textContent=message||(connected?"Google session verified.":"Connect Google to load your inbox.");}
-async function gmailRequest(path,options={}){const headers={...(options.headers||{}),Authorization:"Bearer "+gmailSession()};const response=await fetch(GOOGLE_API_BASE+path,{...options,headers});let data={};try{data=await response.json()}catch(e){}if(!response.ok){if(response.status===401){const savedEmail=localStorage.getItem(GOOGLE_EMAIL_KEY)||"Google account";setGmailStatus(false,savedEmail,"Your saved Gmail session needs reconnecting. Your connected email address has been kept.");}throw new Error(data.error||data.details||("Gmail request failed ("+response.status+")."));}return data;}
+function gmailStore(key,value){
+  try{if(value)localStorage.setItem(key,value);else localStorage.removeItem(key);}catch(e){}
+  try{if(value)sessionStorage.setItem(key,value);else sessionStorage.removeItem(key);}catch(e){}
+}
+function gmailRead(key){
+  try{const v=localStorage.getItem(key);if(v)return v;}catch(e){}
+  try{const v=sessionStorage.getItem(key);if(v){try{localStorage.setItem(key,v)}catch(ignore){}return v;}}catch(e){}
+  return "";
+}
+function gmailSession(){return gmailRead(GOOGLE_SESSION_KEY)}
+function gmailEmail(){return gmailRead(GOOGLE_EMAIL_KEY)||"kingsvg83@gmail.com"}
+function setGmailStatus(connected,email,message){
+  const badge=byId("gmailConnectionBadge");
+  badge.textContent=connected?"Connected":(gmailSession()?"Checking…":"Account saved");
+  badge.className="email-pill "+(connected?"connected":"disconnected");
+  byId("gmailConnectedAddress").textContent=email||gmailEmail()||"Not verified";
+  byId("gmailConnectionText").textContent=message||(connected?"Google session verified.":"Your Gmail account is saved. Checking the secure session…");
+}
+async function gmailRequest(path,options={}){const headers={...(options.headers||{}),Authorization:"Bearer "+gmailSession()};const response=await fetch(GOOGLE_API_BASE+path,{...options,headers});let data={};try{data=await response.json()}catch(e){}if(!response.ok){if(response.status===401){const savedEmail=gmailEmail();setGmailStatus(false,savedEmail,"Your saved Gmail session needs reconnecting. Your connected email address has been kept.");}throw new Error(data.error||data.details||("Gmail request failed ("+response.status+")."));}return data;}
 function emailEl(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
 function renderInbox(messages){const root=byId("gmailInbox");root.replaceChildren();byId("gmailInboxCount").textContent=messages.length+" messages";if(!messages.length){root.append(emailEl("div","email-empty","Inbox connected, but no messages matched the recent inbox search."));return;}messages.forEach(m=>{const card=emailEl("article","email-item");card.append(emailEl("h4","",m.subject||"(No subject)"),emailEl("div","email-meta",(m.unread?"UNREAD · ":"")+(m.from||"Unknown sender")+" · "+(m.date||"Date unavailable")),emailEl("div","email-meta",m.snippet||""));const body=emailEl("div","email-body",m.body||m.snippet||"Message body unavailable.");body.hidden=true;const toggle=emailEl("button","secondary-btn","Show message");toggle.type="button";toggle.addEventListener("click",()=>{body.hidden=!body.hidden;toggle.textContent=body.hidden?"Show message":"Hide message"});card.append(toggle,body);root.append(card);});}
 function renderApprovals(items){const root=byId("gmailApprovals");root.replaceChildren();byId("gmailApprovalCount").textContent=items.length+" pending";if(!items.length){root.append(emailEl("div","email-empty","No pending reply approvals. The scheduled review process may take a few minutes to scan new messages."));return;}items.forEach(item=>{const card=emailEl("article","email-item");card.append(emailEl("h4","",item.subject||"(No subject)"),emailEl("div","email-meta","From: "+(item.from||"Unknown sender")+" · "+(item.date||"Date unavailable")),emailEl("div","email-meta","Review: "+(item.reason||"Please review.")+" · "+(item.category||"approval")),emailEl("div","email-body",item.body||"No message body returned."));const reply=document.createElement("textarea");reply.value=item.draft||"";reply.setAttribute("aria-label","Review and edit suggested reply");reply.placeholder="Review or write your reply…";card.append(reply);const actions=emailEl("div","email-actions");const send=emailEl("button","primary-btn","Approve & send reply");send.type="button";send.addEventListener("click",async()=>{if(!reply.value.trim()){showToast("Add a reply before approving.");return;}if(!confirm("Send this reply to "+(item.from||"the sender")+"? This sends a real email."))return;send.disabled=true;send.textContent="Sending…";try{await gmailRequest("/google/gmail/approve-reply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messageId:item.messageId,body:reply.value.trim()})});showToast("Google confirmed the reply was sent.");await refreshGmail();}catch(e){showToast(e.message);send.disabled=false;send.textContent="Approve & send reply";}});const dismiss=emailEl("button","secondary-btn","Dismiss");dismiss.type="button";dismiss.addEventListener("click",async()=>{if(!confirm("Dismiss this suggestion? No email will be sent."))return;dismiss.disabled=true;try{await gmailRequest("/google/gmail/dismiss-approval",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messageId:item.messageId})});showToast("Approval dismissed.");await refreshGmail();}catch(e){showToast(e.message);dismiss.disabled=false;}});actions.append(send,dismiss);card.append(actions);root.append(card);});}
-async function refreshGmail(){if(gmailBusy)return;if(!gmailSession()){setGmailStatus(false,"Not connected","Connect Gmail to load your inbox.");showToast("Connect Gmail first.");return;}gmailBusy=true;byId("refreshGmail").disabled=true;byId("refreshGmail").textContent="Refreshing…";try{const [status,inbox,approvals]=await Promise.all([gmailRequest("/google/status"),gmailRequest("/google/gmail/messages"),gmailRequest("/google/gmail/approvals")]);setGmailStatus(true,status.email||localStorage.getItem(GOOGLE_EMAIL_KEY)||"Google account","Google session verified. Inbox and approval queue are connected.");if(status.email)localStorage.setItem(GOOGLE_EMAIL_KEY,status.email);renderInbox(inbox.messages||[]);renderApprovals(approvals.approvals||[]);}catch(e){showToast(e.message);byId("gmailConnectionText").textContent=e.message;}finally{gmailBusy=false;byId("refreshGmail").disabled=false;byId("refreshGmail").textContent="Refresh inbox";}}
+async function refreshGmail(){if(gmailBusy)return;if(!gmailSession()){setGmailStatus(false,"Not connected","Connect Gmail to load your inbox.");showToast("Connect Gmail first.");return;}gmailBusy=true;byId("refreshGmail").disabled=true;byId("refreshGmail").textContent="Refreshing…";try{const [status,inbox,approvals]=await Promise.all([gmailRequest("/google/status"),gmailRequest("/google/gmail/messages"),gmailRequest("/google/gmail/approvals")]);setGmailStatus(true,status.email||gmailEmail(),"Google session verified. Inbox and approval queue are connected.");if(status.email)gmailStore(GOOGLE_EMAIL_KEY,status.email);renderInbox(inbox.messages||[]);renderApprovals(approvals.approvals||[]);}catch(e){showToast(e.message);byId("gmailConnectionText").textContent=e.message;}finally{gmailBusy=false;byId("refreshGmail").disabled=false;byId("refreshGmail").textContent="Refresh inbox";}}
 async function connectGmail(){const button=byId("connectGmail");button.disabled=true;button.textContent="Opening Google…";try{const response=await fetch(GOOGLE_API_BASE+"/google/start",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});const data=await response.json();if(!response.ok||!data.authorizationUrl)throw new Error(data.error||"Could not start Google sign-in.");location.assign(data.authorizationUrl);}catch(e){showToast(e.message);button.disabled=false;button.textContent="Connect / Reconnect Gmail";}}
 function handleGoogleOAuthReturn(){
  const hashParams=new URLSearchParams(location.hash.replace(/^#/,""));
@@ -444,12 +460,12 @@ function handleGoogleOAuthReturn(){
  const email=hashParams.get("google_email")||queryParams.get("google_email");
  const error=hashParams.get("google_error")||queryParams.get("google_error");
  if(token){
-   try{localStorage.setItem(GOOGLE_SESSION_KEY,token);localStorage.setItem(GOOGLE_EMAIL_KEY,email||"kingsvg83@gmail.com");}catch(e){}
+   gmailStore(GOOGLE_SESSION_KEY,token);gmailStore(GOOGLE_EMAIL_KEY,email||"kingsvg83@gmail.com");
    history.replaceState(null,"",location.pathname+location.search.replace(/([?&])google_(session|email|error)=[^&]*/g,"$1").replace(/[?&]$/,""));
    setGmailStatus(true,email||"kingsvg83@gmail.com","Google sign-in completed. Verifying inbox access…");
  }else if(error){
    history.replaceState(null,"",location.pathname+location.search);
-   setGmailStatus(false,localStorage.getItem(GOOGLE_EMAIL_KEY)||"kingsvg83@gmail.com","Google connection error: "+error.replace(/\+/g," "));
+   setGmailStatus(false,gmailEmail(),"Google connection error: "+error.replace(/\+/g," "));
  }
 }
 byId("connectGmail").addEventListener("click",connectGmail);byId("refreshGmail").addEventListener("click",refreshGmail);
@@ -508,10 +524,9 @@ function init(){
  loadChat();updateVoiceControls();renderMarkets("forex");loadTasks();renderStudioLibrary();
  // Keep the previously connected Gmail address visible, but never label an
  // expired/unverified session as connected.
- let savedGmailEmail="kingsvg83@gmail.com";
- try{savedGmailEmail=localStorage.getItem(GOOGLE_EMAIL_KEY)||savedGmailEmail;}catch(e){}
+ const savedGmailEmail=gmailEmail();
  if(gmailSession())setGmailStatus(false,savedGmailEmail,"Checking your saved Google session…");
- else setGmailStatus(false,savedGmailEmail,"Saved Gmail account. Reconnect to verify access and load the inbox.");
+ else setGmailStatus(false,savedGmailEmail,"Your Gmail address is saved on this device. Connect Gmail again to restore inbox access.");
  if(gmailSession())refreshGmail();
  document.querySelectorAll(".goal input[type=checkbox]").forEach(cb=>cb.addEventListener("change",()=>cb.parentElement.classList.toggle("done",cb.checked)));
  // Section routing is handled once, after all dashboard startup work completes.
