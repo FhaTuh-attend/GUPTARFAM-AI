@@ -304,6 +304,7 @@ function showToast(message){const toast=byId("toast");if(!toast)return;toast.tex
 function navigate(page){
   const target=byId("page-"+page);
   if(!target){showToast("That section could not be found.");return}
+  try{localStorage.setItem("gf_last_page",page)}catch(error){}
   document.querySelectorAll(".page").forEach(section=>section.classList.remove("active"));
   target.classList.add("active");
   document.querySelectorAll(".nav-button").forEach(button=>button.classList.toggle("active",button.dataset.page===page));
@@ -485,6 +486,13 @@ function init(){
  loadChat();updateVoiceControls();renderMarkets("forex");loadTasks();renderStudioLibrary();
  if(gmailSession())refreshGmail();else setGmailStatus(false,"Not connected","Connect your Google account to load your real inbox.");
  document.querySelectorAll(".goal input[type=checkbox]").forEach(cb=>cb.addEventListener("change",()=>cb.parentElement.classList.toggle("done",cb.checked)));
+ // Restore the last section after a page refresh. Invalid or removed sections safely fall back to Home.
+ let lastPage="home";
+ try{
+   const savedPage=localStorage.getItem("gf_last_page");
+   if(savedPage && byId("page-"+savedPage))lastPage=savedPage;
+ }catch(error){}
+ navigate(lastPage);
 }
 init();
 </script>
