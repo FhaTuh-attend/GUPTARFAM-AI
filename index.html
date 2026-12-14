@@ -308,8 +308,10 @@ function navigate(page){
   // because GitHub Pages preserves it across a normal browser refresh.
   try{localStorage.setItem("gf_last_page",page)}catch(error){}
   try{sessionStorage.setItem("gf_last_page",page)}catch(error){}
-  try{history.replaceState({section:page},"",location.pathname+location.search+"#section="+encodeURIComponent(page))}catch(error){
-    try{location.hash="section="+encodeURIComponent(page)}catch(ignore){}
+  // Use a plain fragment route (for example #markets) so the browser
+  // restores the same section even when storage is unavailable.
+  try{history.replaceState({section:page},"",location.pathname+location.search+"#"+encodeURIComponent(page))}catch(error){
+    try{location.hash=encodeURIComponent(page)}catch(ignore){}
   }
   document.querySelectorAll(".page").forEach(section=>section.classList.remove("active"));
   target.classList.add("active");
@@ -515,8 +517,8 @@ function init(){
  // Restore the selected section from the URL first, then session/local storage.
  let lastPage="home";
  try{
-   const hashParams=new URLSearchParams(location.hash.replace(/^#/,""));
-   const hashPage=hashParams.get("section");
+   const rawHash=decodeURIComponent(location.hash.replace(/^#/,""));
+   const hashPage=rawHash.startsWith("section=")?new URLSearchParams(rawHash).get("section"):rawHash;
    const queryPage=new URLSearchParams(location.search).get("section");
    const sessionPage=sessionStorage.getItem("gf_last_page");
    const savedPage=localStorage.getItem("gf_last_page");
