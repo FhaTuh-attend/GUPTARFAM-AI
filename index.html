@@ -527,7 +527,28 @@ function init(){
  }catch(error){}
  navigate(lastPage);
 }
-init();
+// Restore the requested section BEFORE running optional integrations.
+function bootSectionRoute(){
+  const validPages=new Set(Array.from(document.querySelectorAll(".page")).map(el=>el.id.replace(/^page-/,"")));
+  let requested="";
+  try{
+    const raw=decodeURIComponent(location.hash.replace(/^#/,""));
+    requested=raw.startsWith("section=")?new URLSearchParams(raw).get("section"):raw;
+    if(!requested)requested=new URLSearchParams(location.search).get("section")||"";
+    if(!requested)requested=sessionStorage.getItem("gf_last_page")||localStorage.getItem("gf_last_page")||"";
+  }catch(e){}
+  if(!validPages.has(requested))requested="home";
+  const target=document.getElementById("page-"+requested);
+  if(!target)return;
+  document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el===target));
+  document.querySelectorAll(".nav-button").forEach(el=>el.classList.toggle("active",el.dataset.page===requested));
+  const title=document.getElementById("topbarTitle");
+  if(title)title.textContent=(typeof pageTitles!=="undefined"&&pageTitles[requested])||"GuptarFam AI";
+  try{sessionStorage.setItem("gf_last_page",requested);localStorage.setItem("gf_last_page",requested)}catch(e){}
+}
+bootSectionRoute();
+window.addEventListener("hashchange",bootSectionRoute);
+try{init();}catch(startupError){console.error("GuptarFam AI optional startup error:",startupError);bootSectionRoute();}
 </script>
 </body>
 </html>
