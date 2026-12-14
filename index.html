@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030d22">
+<title>GuptarFam AI | Command Centre</title>
+<style>
+:root{--bg:#020a1b;--panel:#06142d;--panel2:#081a38;--line:#12376a;--blue:#087cff;--cyan:#16c7ff;--text:#edf5ff;--muted:#9bb7dc;--green:#00e3ad;--red:#ff647c;--radius:17px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 60% -20%,#12356a 0,transparent 45%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.app{min-height:100vh}.topbar{height:82px;border-bottom:1px solid #12305a;display:flex;align-items:center;gap:24px;padding:0 26px;position:sticky;top:0;z-index:10;background:rgba(2,10,27,.94);backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;gap:12px;min-width:300px}.brand-mark{font-size:38px;color:#53bfff;text-shadow:0 0 20px #087cff}.brand-name{font-size:25px;font-weight:800;letter-spacing:-.8px}.searchbar{flex:1;display:flex;align-items:center;gap:10px;background:#0a1d40;border:1px solid #174b8e;border-radius:15px;padding:12px 16px;color:#a9c6ed}.searchbar input{border:0;outline:0;background:transparent;color:white;width:100%}.top-actions{margin-left:auto;display:flex;align-items:center;gap:16px}.icon-btn{background:transparent;border:0;color:#d9eaff;font-size:22px}.profile{display:flex;align-items:center;gap:10px;white-space:nowrap}.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#d9e8ff,#31598b);display:grid;place-items:center;font-size:22px}.profile strong{display:block}.profile small{color:var(--muted)}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:calc(100vh - 82px)}.sidebar{border-right:1px solid #102c53;padding:22px 15px;display:flex;flex-direction:column;gap:5px;background:rgba(2,12,29,.6)}.nav-button{display:flex;align-items:center;gap:13px;border:1px solid transparent;background:transparent;color:#c7dcf7;text-align:left;padding:13px 14px;border-radius:11px;font-size:15px;width:100%;transition:.2s}.nav-button:hover{background:#0b2045;border-color:#163f77}.nav-button.active{background:linear-gradient(100deg,#087eff,#0639e7);box-shadow:0 0 22px #087cff40;color:white}.nav-icon{width:23px;text-align:center;font-size:20px}.nav-label{font-size:11px;letter-spacing:1.5px;color:#82a9d8;padding:22px 14px 7px}.side-card{margin-top:auto;border:1px solid #087cff;border-radius:15px;padding:20px 14px;text-align:center;background:linear-gradient(155deg,#071d42,#030c20);box-shadow:0 0 24px #087cff19}.side-card .crown{font-size:33px;color:#6ccaff}.side-card h3{margin:8px 0;color:#b7dfff}.side-card p{line-height:1.55;color:#a8c4e8;font-size:12px}.main{padding:14px 16px 24px;min-width:0}.page{display:none}.page.active{display:block;animation:appear .22s ease}@keyframes appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px}.main-column{min-width:0}.hero{min-height:326px;position:relative;overflow:hidden;border:1px solid #075bb0;border-radius:18px;background:linear-gradient(90deg,rgba(3,13,34,.97) 0%,rgba(3,13,34,.88) 37%,rgba(3,13,34,.15) 72%),linear-gradient(135deg,#08285b,#020b20 70%);display:flex;align-items:center;padding:27px 24px;margin-bottom:16px}.hero:before{content:"";position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=85');background-size:cover;background-position:center;opacity:.34;mix-blend-mode:screen}.hero:after{content:"";position:absolute;right:5%;top:0;width:47%;height:100%;background:radial-gradient(ellipse at center,#087cff30,transparent 60%);pointer-events:none}.hero-copy{position:relative;z-index:2;max-width:56%}.ai-visual{position:absolute;z-index:1;right:4%;top:50%;transform:translateY(-50%);width:min(39%,300px);filter:drop-shadow(0 0 24px #168bff66);pointer-events:none}.ai-visual svg{display:block;width:100%;height:auto}.ai-visual .pulse{animation:aiPulse 2.8s ease-in-out infinite;transform-origin:center}.ai-visual .scan{animation:aiScan 3.8s ease-in-out infinite}@keyframes aiPulse{0%,100%{opacity:.55}50%{opacity:1}}@keyframes aiScan{0%,100%{transform:translateY(-12px);opacity:.25}50%{transform:translateY(12px);opacity:.8}}.eyebrow{color:#58caff;font-weight:700;letter-spacing:1.4px;font-size:11px}.hero h1{font-size:30px;line-height:1.2;margin:14px 0 10px;letter-spacing:-.7px}.hero p{color:#c2d9f5;line-height:1.6;max-width:420px}.hero .quote{position:absolute;z-index:2;right:22px;top:40px;max-width:170px;text-align:right;color:#71dfff;font-size:16px;line-height:1.5;font-weight:700}.primary-btn{border:1px solid #229dff;background:linear-gradient(100deg,#078cff,#0750ed);color:#fff;border-radius:30px;padding:13px 20px;font-weight:700;box-shadow:0 7px 22px #087cff3d}.primary-btn:hover{filter:brightness(1.12)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.feature-card{min-height:172px;border:1px solid #2347b9;border-radius:15px;padding:15px;background:linear-gradient(145deg,#112aa1,#091442);position:relative;cursor:pointer;transition:transform .18s,border-color .18s;overflow:hidden}.feature-card:hover{transform:translateY(-3px);border-color:#66caff}.feature-card:nth-child(2){background:linear-gradient(145deg,#491064,#1a0a35);border-color:#64218c}.feature-card:nth-child(3){background:linear-gradient(145deg,#064b3d,#071b2a);border-color:#087f6d}.feature-card:nth-child(4){background:linear-gradient(145deg,#062c76,#09163b)}.feature-card:nth-child(5){background:linear-gradient(145deg,#673316,#251326);border-color:#a75927}.feature-card:nth-child(6){background:linear-gradient(145deg,#06485a,#07182b);border-color:#087d9a}.feature-card:nth-child(7){background:linear-gradient(145deg,#370e81,#10103a);border-color:#6721c5}.feature-card:nth-child(8){background:linear-gradient(145deg,#172d58,#0b1530);border-color:#284b85}.feature-icon{width:49px;height:49px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#815bff,#4924d7);font-size:25px;margin-bottom:10px;box-shadow:0 0 20px #5a55ff44}.feature-card:nth-child(2) .feature-icon{background:linear-gradient(135deg,#ff4fbb,#a80e8e)}.feature-card:nth-child(3) .feature-icon{background:linear-gradient(135deg,#16e9a2,#009765)}.feature-card:nth-child(4) .feature-icon{background:linear-gradient(135deg,#4ca6ff,#1553d9)}.feature-card:nth-child(5) .feature-icon{background:linear-gradient(135deg,#ffad42,#e85d05)}.feature-card:nth-child(6) .feature-icon{background:linear-gradient(135deg,#31dfff,#007eae)}.feature-card:nth-child(7) .feature-icon{background:linear-gradient(135deg,#c45bff,#6900df)}.feature-card h3{margin:0 0 7px;font-size:15px}.feature-card p{margin:0;color:#c2d8f6;font-size:12px;line-height:1.5}.card-arrow{position:absolute;right:12px;bottom:11px;border:1px solid #a7cfff99;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:18px}.bottom-grid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:12px;margin-top:14px}.panel{border:1px solid #123b6d;border-radius:15px;background:linear-gradient(145deg,rgba(6,22,49,.96),rgba(2,12,29,.98));padding:15px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}.panel-head h3{font-size:14px;margin:0}.text-link{border:0;background:transparent;color:#29baff;font-size:11px}.activity-item,.news-item{display:flex;align-items:flex-start;gap:10px;padding:7px 0}.mini-icon{width:28px;height:28px;border-radius:9px;background:#0c3b68;display:grid;place-items:center;flex-shrink:0}.activity-item strong,.news-item strong{font-size:11px;font-weight:500;display:block}.activity-item small,.news-item small{font-size:10px;color:#88a9d1;display:block;margin-top:3px}.goal{display:flex;gap:9px;align-items:center;padding:7px 0;color:#c7def8;font-size:11px}.goal input{accent-color:#098bff;width:15px;height:15px}.goal.done span{text-decoration:line-through;color:#7294bb}.motivation{min-height:190px;display:flex;align-items:flex-end;position:relative;overflow:hidden;background:linear-gradient(0deg,#030c20 0%,transparent 90%),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80') center/cover;border-color:#163f85}.motivation h3{font-size:18px;line-height:1.4;max-width:190px}.right-column{display:flex;flex-direction:column;gap:13px;min-width:0}.live{color:var(--green);font-size:12px}.live:before{content:"●";margin-right:6px}.market-tabs{display:flex;gap:4px;background:#071936;border-radius:10px;padding:4px;margin-bottom:10px}.market-tabs button{flex:1;border:0;background:transparent;color:#bdd3f3;padding:8px 4px;border-radius:8px;font-size:11px}.market-tabs button.active{background:#0c3475;color:white}.market-row{display:grid;grid-template-columns:29px 1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #102b50}.market-row:last-of-type{border-bottom:0}.coin{width:28px;height:28px;border-radius:50%;background:#23466e;display:grid;place-items:center}.market-name{font-size:12px}.market-value{text-align:right;font-size:12px}.change{display:block;margin-top:4px;font-size:11px;color:var(--green)}.change.down{color:var(--red)}.chart-box{margin-top:10px;padding:13px 10px;border:1px solid #123a6d;border-radius:12px;background:linear-gradient(180deg,#071c3a,#041127)}.chart-box strong{font-size:12px}.spark{width:100%;height:70px;margin-top:10px}.notice{font-size:11px;color:#7f9fc6;line-height:1.5;margin:10px 0 0}.full-btn{width:100%;border:0;background:#05245a;color:#25bdff;border-radius:10px;padding:10px;margin-top:9px}.news-item .mini-icon{border-radius:50%;width:32px;height:32px}.news-item div:last-child{line-height:1.4}.copyright{font-size:10px;color:#91afd6;line-height:1.6}.section-title{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin:8px 0 18px}.section-title h1{font-size:26px;margin:0 0 6px}.section-title p{margin:0;color:var(--muted);line-height:1.5}.tool-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:15px}.form-panel{border:1px solid var(--line);background:linear-gradient(145deg,#081a38,#041027);border-radius:16px;padding:20px}.form-panel h2{font-size:17px;margin:0 0 15px}.field{margin:13px 0}.field label{display:block;color:#b5cdef;margin-bottom:7px;font-size:12px}.field input,.field textarea,.field select,.search-field{width:100%;border:1px solid #1a4678;background:#030e23;color:#eaf4ff;border-radius:10px;padding:12px}.field textarea{min-height:125px;resize:vertical}.field select option{background:#06142d}.result{white-space:pre-wrap;line-height:1.65;color:#d2e5ff;font-size:13px}.result:empty:before{content:"Your result will appear here.";color:#7594bc}.output-box{min-height:130px;max-height:520px;overflow:auto;border:1px solid #123b6d;background:#020b1b;border-radius:12px;padding:15px;margin-top:13px}.chat-shell{border:1px solid #17477c;border-radius:17px;overflow:hidden;background:#040f24;display:grid;grid-template-rows:auto minmax(240px,1fr) auto}.chat-head{padding:15px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #12355e;background:#071a38}.orb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#7feaff,#0768ff 55%,#05183d);box-shadow:0 0 25px #087cff66;font-size:22px}.chat-head h2{margin:0 0 4px;font-size:15px}.chat-head small{color:var(--green)}.chat-log{padding:18px;max-height:480px;overflow:auto;display:flex;flex-direction:column;gap:12px}.bubble{max-width:88%;padding:12px 14px;border-radius:14px;white-space:pre-wrap;line-height:1.55;font-size:13px}.bubble.ai{align-self:flex-start;background:#0a2044;border:1px solid #174777}.bubble.user{align-self:flex-end;background:#0754ba;border:1px solid #178bff}.chat-compose{border-top:1px solid #15345d;padding:12px;display:flex;gap:8px;align-items:flex-end}.chat-compose textarea{flex:1;min-height:44px;max-height:130px;resize:vertical;border:1px solid #1b4778;border-radius:12px;background:#020b1b;color:white;padding:12px}.round-btn{width:44px;height:44px;border:1px solid #1a5797;border-radius:12px;background:#082d65;color:white;font-size:19px}.round-btn.active{background:#9e1739;border-color:#ff6c89}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.secondary-btn{border:1px solid #205183;background:#071a38;color:#d5e9ff;border-radius:10px;padding:10px 12px;font-size:12px}.secondary-btn:hover{border-color:#20baff}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.status-note{border:1px solid #17406b;background:#06172e;border-radius:12px;padding:12px;color:#a8c7ec;font-size:12px;line-height:1.6}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#0b2a53;border:1px solid #2985ce;color:white;padding:12px 18px;border-radius:12px;z-index:50;transition:.2s;box-shadow:0 10px 35px #0008}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-menu{display:none}.footer{color:#6f91bb;font-size:11px;padding:18px 0;text-align:center}
+@media(max-width:1250px){.dashboard-grid{grid-template-columns:minmax(0,1fr) 280px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-grid{grid-template-columns:1fr 1fr}.motivation{grid-column:1/-1}.brand{min-width:250px}.profile div:not(.avatar){display:none}}
+@media(max-width:950px){.topbar{padding:0 14px;gap:12px}.brand{min-width:auto}.brand-name{font-size:20px}.searchbar{display:none}.layout{grid-template-columns:1fr}.sidebar{position:fixed;top:82px;bottom:0;left:0;width:250px;z-index:20;transform:translateX(-105%);transition:transform .22s;box-shadow:15px 0 30px #0008}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-block}.main{padding:12px}.dashboard-grid{grid-template-columns:1fr}.right-column{display:grid;grid-template-columns:1fr 1fr}.market-panel{grid-row:span 2}.tool-layout{grid-template-columns:1fr}.hero{min-height:290px}.hero .quote{display:none}.hero-copy{max-width:70%}.ai-visual{right:1%;width:34%;opacity:.8}}
+@media(max-width:600px){.topbar{height:68px}.layout{min-height:calc(100vh - 68px)}.sidebar{top:68px}.brand-mark{font-size:29px}.brand-name{font-size:17px}.top-actions{gap:7px}.profile{display:none}.main{padding:9px}.hero{min-height:310px;padding:20px;background-position:center}.hero-copy{max-width:100%;padding-right:0}.ai-visual{right:-5%;width:54%;opacity:.28}.hero:before{opacity:.2}.hero h1{font-size:27px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.feature-card{padding:12px;min-height:164px}.feature-card h3{font-size:13px}.feature-card p{font-size:11px}.feature-icon{width:42px;height:42px}.bottom-grid{grid-template-columns:1fr}.motivation{grid-column:auto}.right-column{grid-template-columns:1fr}.market-panel{grid-row:auto}.two-col{grid-template-columns:1fr}.section-title h1{font-size:22px}.section-title{flex-direction:column}.profile{display:none}}
+
+/* Movie + Video Studio additions */
+.studio-hero{border:1px solid #1b5da2;border-radius:16px;padding:20px;background:linear-gradient(120deg,#0b2e62,#06152f);margin-bottom:14px}
+.studio-hero h2{margin:0 0 8px}.studio-hero p{color:#c4dcfa;line-height:1.6;margin:0;max-width:760px}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:14px}
+.studio-status{display:inline-flex;align-items:center;gap:7px;border:1px solid #8b6a2b;background:#30250e;color:#ffd98b;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:700}
+.studio-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#f5bd4f}
+.studio-checklist{display:grid;gap:9px;margin-top:12px}.studio-checklist div{padding:10px 12px;border:1px solid #17416f;border-radius:10px;background:#06172e;color:#c5daf4;font-size:12px;line-height:1.5}
+.studio-output{min-height:170px}.platform-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.platform-picks label{display:flex;gap:8px;align-items:center;border:1px solid #1b4678;background:#06172e;padding:11px;border-radius:10px;color:#d7eaff}
+@media(max-width:750px){.studio-grid{grid-template-columns:1fr}}
+
+
+/* Studio approvals and local production library */
+.studio-approval{margin-top:14px;border:1px solid #1b4e80;border-radius:13px;background:#06172e;padding:14px}
+.studio-approval h3{margin:0 0 8px;font-size:14px}.studio-approval p{color:#a9c6e8;font-size:12px;line-height:1.55}
+.studio-library-list{display:grid;gap:9px;margin-top:12px}.studio-library-item{border:1px solid #1b4678;border-radius:11px;padding:12px;background:#06172e}
+.studio-library-item strong{display:block;font-size:13px;margin-bottom:5px}.studio-library-item small{display:block;color:#9bb7dc;line-height:1.5}
+.studio-library-item .library-status{display:inline-block;margin-top:8px;border-radius:20px;padding:5px 8px;background:#17385b;color:#cce5ff;font-size:10px}
+.studio-library-empty{padding:15px;border:1px dashed #31577e;border-radius:11px;color:#9bb7dc;font-size:12px;line-height:1.5}
+.studio-approval textarea{width:100%;min-height:115px;border:1px solid #1a4678;background:#030e23;color:#eaf4ff;border-radius:10px;padding:12px}
+.studio-approval input{width:100%;border:1px solid #1a4678;background:#030e23;color:#eaf4ff;border-radius:10px;padding:12px}
+
+.email-grid{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(360px,1.1fr);gap:14px;align-items:start}.email-right{display:grid;gap:14px}.email-list{display:grid;gap:10px;max-height:520px;overflow:auto}.email-item{border:1px solid #1a477d;background:#081b38;border-radius:12px;padding:13px}.email-item h4{margin:0 0 6px;color:#edf5ff;font-size:14px}.email-meta{color:#9bb7dc;font-size:12px;line-height:1.5;margin-bottom:8px}.email-body{white-space:pre-wrap;color:#d8e8fb;line-height:1.55;font-size:13px;max-height:170px;overflow:auto;margin:8px 0}.email-item textarea{width:100%;min-height:110px;background:#04122a;color:#edf5ff;border:1px solid #24528a;border-radius:9px;padding:10px;resize:vertical}.email-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.email-pill,.email-count{font-size:12px;border:1px solid #24528a;border-radius:999px;padding:5px 9px;color:#b9d9ff}.email-pill.connected{color:#74f0c6;border-color:#168b70}.email-pill.disconnected{color:#ffc1ca;border-color:#a94b62}.email-empty{border:1px dashed #24528a;border-radius:10px;padding:16px;color:#9bb7dc;line-height:1.5}@media(max-width:900px){.email-grid{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <button class="icon-btn mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+  <div class="brand"><div class="brand-mark">✦</div><div class="brand-name">GuptarFam AI</div></div>
+  <label class="searchbar">⌕ <input id="globalSearch" placeholder="Search anything... (e.g. create content, analyse markets, build a plan)" aria-label="Search dashboard"></label>
+  <div class="top-actions">
+    <button class="icon-btn" id="notificationBtn" title="Notifications">♧</button>
+    <div class="profile"><div class="avatar">👤</div><div><strong>Savage, My Creator</strong><small>AI Creator | Builder</small></div><span>⌄</span></div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <button class="nav-button active" data-page="home"><span class="nav-icon">⌂</span> Home</button>
+  <button class="nav-button" data-page="assistant"><span class="nav-icon">✦</span> AI Assistant</button>
+  <button class="nav-button" data-page="content"><span class="nav-icon">✎</span> Content Studio</button>
+  <button class="nav-button" data-page="movies"><span class="nav-icon">🎬</span> AI Movie Studio</button>
+  <button class="nav-button" data-page="videos"><span class="nav-icon">▶</span> AI Video Studio</button>
+  <button class="nav-button" data-page="publishing"><span class="nav-icon">▣</span> Social Publishing</button>
+  <button class="nav-button" data-page="markets"><span class="nav-icon">↗</span> Forex & Crypto</button>
+  <button class="nav-button" data-page="email"><span class="nav-icon">✉</span> Email Centre</button>
+  <button class="nav-button" data-page="business"><span class="nav-icon">◈</span> Business Hub</button>
+  <button class="nav-button" data-page="automation"><span class="nav-icon">⚙</span> Automation Lab</button>
+  <div class="nav-label">QUICK TOOLS</div>
+  <button class="nav-button" data-page="markets"><span class="nav-icon">▥</span> Market Overview</button>
+  <button class="nav-button" data-page="news"><span class="nav-icon">▤</span> News & Trends</button>
+  <button class="nav-button" data-page="planner"><span class="nav-icon">◴</span> Tasks & Planner</button>
+
+  <button class="nav-button" data-page="projects"><span class="nav-icon">⚙</span> Settings & Projects</button>
+  <div class="side-card"><div class="crown">♛</div><h3>Dream. Plan. Build.</h3><p>Big goals need a solid plan. You're not just using AI, you're building your future.</p></div>
+</aside>
+<main class="main">
+<!-- HOME -->
+<section class="page active" id="page-home">
+<div class="dashboard-grid">
+<div class="main-column">
+  <section class="hero">
+    <div class="hero-copy"><div class="eyebrow">♛ AI AGENCY</div><h1>Welcome to<br>GuptarFam AI</h1><p>Your AI Command Centre is ready.</p><p>Build your AI agency, create content, develop business ideas and explore market research.</p><button class="primary-btn" onclick="navigate('assistant')">Let's Get Started&nbsp; →</button></div>
+    <div class="ai-visual" role="img" aria-label="Futuristic GuptarFam AI assistant robot illustration">
+      <svg viewBox="0 0 320 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="botMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1fbff"/><stop offset=".35" stop-color="#8cbbe9"/><stop offset=".72" stop-color="#254f91"/><stop offset="1" stop-color="#071a3e"/></linearGradient><linearGradient id="botGlass" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#0c2a5c"/><stop offset=".55" stop-color="#07152e"/><stop offset="1" stop-color="#1465b5"/></linearGradient><radialGradient id="botGlow"><stop stop-color="#29d9ff" stop-opacity=".7"/><stop offset="1" stop-color="#087cff" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="160" cy="164" rx="142" ry="150" fill="url(#botGlow)" class="pulse"/><circle cx="160" cy="162" r="126" fill="none" stroke="#35c9ff" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="4 8" class="pulse"/>
+        <path d="M76 112 Q66 65 110 47 L210 47 Q254 65 244 112 L253 202 Q248 239 214 249 L106 249 Q72 239 67 202Z" fill="url(#botMetal)" stroke="#9de8ff" stroke-width="2"/>
+        <path d="M88 110 Q86 75 117 66 L203 66 Q234 75 232 110 L224 190 Q221 218 196 225 L124 225 Q99 218 96 190Z" fill="url(#botGlass)" stroke="#3caeff" stroke-width="2"/>
+        <path d="M106 121 Q160 95 214 121" fill="none" stroke="#6ce8ff" stroke-opacity=".6" stroke-width="2"/>
+        <rect x="112" y="132" width="36" height="13" rx="6.5" fill="#56eaff" class="pulse"/><rect x="172" y="132" width="36" height="13" rx="6.5" fill="#56eaff" class="pulse"/><path d="M132 177 Q160 191 188 177" fill="none" stroke="#48dfff" stroke-width="4" stroke-linecap="round"/>
+        <path d="M67 133 L48 145 L49 191 L71 201 M253 133 L272 145 L271 191 L249 201" fill="none" stroke="url(#botMetal)" stroke-width="12" stroke-linecap="round"/><circle cx="49" cy="169" r="9" fill="#20cfff"/><circle cx="271" cy="169" r="9" fill="#20cfff"/>
+        <path d="M130 249 L120 274 L200 274 L190 249" fill="url(#botMetal)" stroke="#55cfff" stroke-width="2"/><path d="M95 280 Q160 262 225 280 L243 302 L77 302Z" fill="#0b2550" stroke="#2a9eff" stroke-width="2"/><path d="M116 290 H204" stroke="#4ae6ff" stroke-width="3" stroke-linecap="round" class="scan"/><circle cx="160" cy="35" r="7" fill="#48eaff"/><path d="M160 42 V57" stroke="#7cecff" stroke-width="4"/><text x="160" y="322" text-anchor="middle" fill="#8feaff" font-size="11" font-weight="700" letter-spacing="3">GUPTARFAM AI</text>
+      </svg>
+    </div>
+    <div class="quote">“Success is not<br>an accident.<br>It's a system.”<br><small style="color:#d8e9ff">— GuptarFam</small></div>
+  </section>
+  <div class="cards">
+    <article class="feature-card" onclick="navigate('assistant')"><div class="feature-icon">✦</div><h3>AI Assistant</h3><p>Chat, plan, brainstorm and get answers.</p><span class="card-arrow">→</span></article>
+    <article class="feature-card" onclick="navigate('content')"><div class="feature-icon">✎</div><h3>Content Studio</h3><p>Create posts, scripts, images and more.</p><span class="card-arrow">→</span></article>
+    <article class="feature-card" onclick="navigate('markets')"><div class="feature-icon">↗</div><h3>Forex & Crypto</h3><p>Market overview, analysis and insights.</p><span class="card-arrow">→</span></article>
+    <article class="feature-card" onclick="navigate('email')"><div class="feature-icon">✉</div><h3>Email Centre</h3><p>Manage email drafts, replies and leads.</p><span class="card-arrow">→</span></article>
+    <article class="feature-card" onclick="navigate('movies')"><div class="feature-icon">🎬</div><h3>AI Movie Studio</h3><p>Invent original movie concepts and build connected episodic stories.</p><span class="card-arrow">→</span></article>
+    <article class="feature-card" onclick="navigate('videos')"><div class="feature-icon">▶</div><h3>AI Video Studio</h3><p>Create standalone video concepts, scripts and production plans.</p><span class="card-arrow">→</span></article>
+    <article class="feature-card" onclick="navigate('publishing')"><div class="feature-icon">▣</div><h3>Social Publishing</h3><p>Prepare approved content for TikTok, Facebook, Instagram and YouTube.</p><span class="card-arrow">→</span></article>
+    <article class="feature-card" onclick="navigate('business')"><div class="feature-icon">♢</div><h3>Business Hub</h3><p>Business ideas, planning and strategies.</p><span class="card-arrow">→</span></article>
+    <article class="feature-card" onclick="navigate('automation')"><div class="feature-icon">⚙</div><h3>Automation Lab</h3><p>Plan automations and boost productivity.</p><span class="card-arrow">→</span></article>
+
+    <article class="feature-card" onclick="navigate('projects')"><div class="feature-icon">▰</div><h3>My Projects</h3><p>Track your progress and goals.</p><span class="card-arrow">→</span></article>
+  </div>
+  <div class="bottom-grid">
+    <div class="panel"><div class="panel-head"><h3>Recent Activity</h3><button class="text-link" onclick="navigate('projects')">See All</button></div><div id="activityList"><div class="activity-item"><span class="mini-icon">✎</span><div><strong>Welcome to your command centre</strong><small>Ready when you are</small></div></div></div></div>
+    <div class="panel"><div class="panel-head"><h3>Today's Goals</h3><button class="text-link" onclick="navigate('planner')">View All</button></div><label class="goal"><input type="checkbox"> <span>Create 3 social media posts</span></label><label class="goal"><input type="checkbox"> <span>Analyse forex market (XAUUSD)</span></label><label class="goal"><input type="checkbox"> <span>Reply to emails</span></label><label class="goal"><input type="checkbox"> <span>Work on business project</span></label><label class="goal"><input type="checkbox"> <span>Review business goals</span></label></div>
+    <div class="panel motivation"><div><h3>“Small steps every day lead to big results.”</h3><button class="primary-btn" onclick="navigate('planner')">♛ Keep Going</button></div></div>
+  </div>
+</div>
+<aside class="right-column">
+  <div class="panel market-panel"><div class="panel-head"><h3>Market Overview</h3><span class="live">Demo</span></div><div class="market-tabs"><button class="active" data-market="forex">Forex</button><button data-market="crypto">Crypto</button><button data-market="indices">Indices</button><button data-market="commodities">Commodities</button></div><div id="homeMarketRows"></div><div class="chart-box"><strong id="chartLabel">XAUUSD (M15)</strong><div style="margin-top:8px">Demo snapshot <span class="change">Illustrative only</span></div><svg class="spark" viewBox="0 0 280 70" preserveAspectRatio="none" aria-label="Decorative market trend"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00e3ad" stop-opacity=".3"/><stop offset="1" stop-color="#00e3ad" stop-opacity="0"/></linearGradient></defs><path d="M0,58 L12,53 21,55 33,43 44,49 55,37 66,42 78,31 90,39 100,33 110,41 121,28 132,34 143,22 154,31 165,18 178,26 188,17 198,23 208,12 219,19 231,9 244,18 254,7 265,11 280,2 L280,70 L0,70 Z" fill="url(#fill)"/><polyline points="0,58 12,53 21,55 33,43 44,49 55,37 66,42 78,31 90,39 100,33 110,41 121,28 132,34 143,22 154,31 165,18 178,26 188,17 198,23 208,12 219,19 231,9 244,18 254,7 265,11 280,2" fill="none" stroke="#00e3ad" stroke-width="2"/></svg><button class="full-btn" onclick="navigate('markets')">View All Markets&nbsp; →</button></div><p class="notice">Market prices are not connected. This panel uses illustrative demo data, not live quotes or trading signals.</p></div>
+  <div class="panel"><div class="panel-head"><h3>Latest News</h3><button class="text-link" onclick="navigate('news')">View All</button></div><div class="news-item"><span class="mini-icon">◉</span><div><strong>Markets can move sharply around major economic releases</strong><small>Educational placeholder · Not live news</small></div></div><div class="news-item"><span class="mini-icon">₿</span><div><strong>Crypto assets can be highly volatile</strong><small>Risk reminder</small></div></div><div class="news-item"><span class="mini-icon">◎</span><div><strong>Check sources before acting on headlines</strong><small>Research reminder</small></div></div><div class="news-item"><span class="mini-icon">♧</span><div><strong>AI tools are changing creator workflows</strong><small>Topic suggestion</small></div></div></div>
+  <div class="panel"><div style="display:flex;gap:10px;align-items:center"><div class="brand-mark" style="font-size:28px">♛</div><div><strong>GuptarFam AI</strong><div class="copyright">© 2026 Fhatuwani Muungulwa<br>GuptarFam AI · All rights reserved</div></div></div></div>
+</aside>
+</div>
+</section>
+
+<!-- ASSISTANT -->
+<section class="page" id="page-assistant">
+<div class="section-title"><div><h1>AI Assistant</h1><p>Your friendly AI assistant for everyday questions, business, planning and research.</p></div><div class="toolbar"><button class="secondary-btn" id="voiceToggle">🔊 Voice replies: On</button><button class="secondary-btn" id="testVoice">▶ Test friendly male voice</button><button class="secondary-btn" id="clearChat">Clear chat</button></div></div>
+<div class="tool-layout"><div class="chat-shell"><div class="chat-head"><div class="orb">✦</div><div><h2>GuptarFam AI · Friendly Voice</h2><small id="voiceStatus">Ready · Tap the microphone to speak</small></div></div><div class="chat-log" id="chatLog" aria-live="polite"></div><div class="chat-compose"><button class="round-btn" id="micBtn" title="Speak to GuptarFam AI" aria-label="Start voice input">🎙</button><textarea id="chatInput" placeholder="Ask your assistant anything... (Enter to send)" rows="1"></textarea><button class="round-btn" id="sendBtn" title="Send message" aria-label="Send message">➤</button></div></div><aside class="form-panel"><h2>Friendly Voice Controls</h2><p style="color:var(--muted);line-height:1.6">Uses a warm, conversational English voice when available on your device. The exact voice depends on your iPhone/browser; this cannot use ChatGPT or Gemini’s proprietary voice directly.</p><div class="status-note">Voice replies use your browser's available English voice. Microphone input depends on browser support and permission.</div><div class="field"><label>Voice speed</label><input type="range" id="voiceRate" min=".8" max="1.15" step=".05" value=".98"></div><div class="field"><label>Voice pitch</label><input type="range" id="voicePitch" min=".8" max="1.2" step=".05" value=".96"></div><button class="primary-btn" id="speakGreeting">▶ Play welcome greeting</button><p class="notice">This is tap-to-talk, not a background wake word. Keep this page open for voice features. Exact ChatGPT/Gemini voices are not exposed to ordinary webpage code.</p></aside></div>
+</section>
+
+<!-- CONTENT -->
+<section class="page" id="page-content">
+<div class="section-title"><div><h1>Content Studio</h1><p>Turn a niche and an idea into content you can review and publish.</p></div></div>
+<div class="tool-layout"><div class="form-panel"><h2>Content Creator</h2><div class="field"><label>Platform</label><select id="contentPlatform"><option>YouTube</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>LinkedIn</option><option>Multiple platforms</option></select></div><div class="field"><label>Content type</label><select id="contentType"><option>5 content ideas</option><option>Short video script</option><option>Long YouTube script</option><option>Social media caption</option><option>Carousel post</option><option>Video title and description</option><option>Thumbnail concept</option><option>30-day content strategy</option></select></div><div class="field"><label>Your niche / topic</label><input id="contentNiche" placeholder="e.g. South African personal finance, gaming, Amapiano"></div><div class="field"><label>Tone / audience (optional)</label><input id="contentTone" placeholder="e.g. funny, beginner-friendly, young South Africans"></div><div class="field"><label>Extra instructions (optional)</label><textarea id="contentExtra" placeholder="What should the content include?"></textarea></div><button class="primary-btn" id="generateContent">✦ Generate content</button><div class="output-box"><div class="result" id="contentOutput"></div></div><div class="toolbar" style="margin-top:10px"><button class="secondary-btn" onclick="copyOutput('contentOutput')">Copy result</button><button class="secondary-btn" onclick="downloadOutput('contentOutput','guptarfam-content.txt')">Download result</button></div></div><aside class="form-panel"><h2>Creator Workflow</h2><div class="status-note">1. Generate ideas.<br>2. Choose your favourite.<br>3. Create the script and caption.<br>4. Review and edit.<br>5. Publish manually until an official platform connection is set up.</div><h2 style="margin-top:22px">Approval checkpoint</h2><p style="color:var(--muted);line-height:1.7">No post is automatically published from this page. The generated text is a draft for you to approve. Direct publishing needs platform API access and authorization.</p></aside></div>
+</section>
+
+<!-- AI MOVIE STUDIO -->
+<section class="page" id="page-movies">
+ <div class="section-title"><div><h1>AI Movie Studio</h1><p>Create original cinematic movie series with connected episodes and consistent characters.</p></div><span class="studio-status">Production provider not connected</span></div>
+ <div class="studio-hero"><h2>From an original idea to a complete series</h2><p>The AI can develop concepts, story worlds, characters, episode outlines and scripts. Every series is limited to 1–30 episodes. You approve the concept before production and the finished episodes before publishing.</p></div>
+ <div class="studio-grid">
+  <div class="form-panel"><h2>Generate original movie ideas</h2>
+   <div class="field"><label>Genre</label><select id="movieGenre"><option>Surprise me — any genre</option><option>Billionaire and family drama</option><option>Crime, action and suspense</option><option>Romance and betrayal</option><option>Fantasy and supernatural</option><option>Thriller and mystery</option><option>Science fiction</option><option>Comedy and drama</option></select></div>
+   <div class="field"><label>Number of episode parts (maximum 30)</label><select id="movieEpisodes"><option>5</option><option>8</option><option selected>10</option><option>12</option><option>15</option><option>20</option><option>25</option><option>30</option></select></div>
+   <div class="field"><label>Creative direction (optional)</label><textarea id="movieDirection" placeholder="Optional mood, setting or story elements. Leave blank and let AI surprise you."></textarea></div>
+   <button class="primary-btn" id="generateMovieIdeas">✦ Generate original movie ideas</button>
+   <div class="output-box studio-output"><div class="result" id="movieOutput"></div></div>
+   <div class="toolbar" style="margin-top:10px"><button class="secondary-btn" onclick="copyOutput('movieOutput')">Copy ideas</button><button class="secondary-btn" id="saveMovieIdea">Save idea draft</button></div>
+   <div class="studio-approval">
+    <h3>Approval gate 1 — choose your movie concept</h3>
+    <p>Copy the one concept you want to develop into the box below. Approving it saves the series in this browser's Movie Library. It does not start video rendering.</p>
+    <div class="field"><label>Selected original movie concept</label><textarea id="movieConceptApproval" placeholder="Paste the one movie concept you want to approve here..."></textarea></div>
+    <div class="field"><label>Series episode count (1–30)</label><input id="approvedMovieEpisodeCount" type="number" min="1" max="30" value="10"></div>
+    <button class="primary-btn" id="approveMovieConcept">Approve concept &amp; add to Movie Library</button>
+    <p id="movieApprovalStatus" aria-live="polite">No concept has been approved yet.</p>
+   </div>
+   <div class="studio-approval">
+    <h3>Build connected episodes</h3>
+    <p>After approving a concept, generate a connected episode script. Episodes are designed for approximately 1–2 minutes, with recurring characters and a continuing storyline.</p>
+    <div class="field"><label>Episode number</label><input id="movieEpisodeNumber" type="number" min="1" max="30" value="1"></div>
+    <button class="secondary-btn" id="generateEpisodeScript">Generate episode script</button>
+    <div class="output-box studio-output"><div class="result" id="episodeScriptOutput"></div></div>
+    <div class="toolbar" style="margin-top:10px"><button class="secondary-btn" onclick="copyOutput('episodeScriptOutput')">Copy episode script</button><button class="secondary-btn" id="approveMovieEpisode">Approve finished episode</button></div>
+   </div>
+  </div>
+  <aside class="form-panel"><h2>Movie production workflow</h2><div class="studio-checklist"><div><b>1. Trend research</b><br>Study broad genre patterns and audience interests; never copy protected stories or characters.</div><div><b>2. Your approval</b><br>You choose and approve an original concept.</div><div><b>3. Story development</b><br>Build the story bible, cast, character references and connected episode scripts.</div><div><b>4. Video production</b><br>Generate scenes, voices, music, subtitles, edits and cinematic renders.</div><div><b>5. Final approval</b><br>You review the completed episodes before any upload.</div></div><p class="notice">Actual cinematic video rendering, voice generation and scheduled publishing still need video-provider and social-platform integrations. This page currently creates text drafts through your AI chat Worker.</p>
+  </aside>
+ </div>
+</section>
+
+<!-- AI VIDEO STUDIO -->
+<section class="page" id="page-videos">
+ <div class="section-title"><div><h1>AI Video Studio</h1><p>Create standalone videos that are not part of a movie series.</p></div><span class="studio-status">Video rendering not connected</span></div>
+ <div class="studio-hero"><h2>Short-form, long-form and promotional videos</h2><p>Generate video concepts and scripts for Reels, Shorts, TikTok, YouTube videos, business adverts, product promotions, entertainment and more.</p></div>
+ <div class="studio-grid">
+  <div class="form-panel"><h2>Create a video brief</h2>
+   <div class="field"><label>Video type</label><select id="videoType"><option>Surprise me — choose a strong idea</option><option>TikTok / Reel / YouTube Short</option><option>Long YouTube video</option><option>Business promotional advert</option><option>Product advertisement</option><option>Motivational / entertainment</option><option>Explainer / how-to</option><option>Music or visual montage</option></select></div>
+   <div class="field"><label>Topic, product or business (optional)</label><input id="videoTopic" placeholder="Leave blank for an automatically generated idea"></div>
+   <div class="field"><label>Video length</label><select id="videoLength"><option>15–30 seconds</option><option selected>30–60 seconds</option><option>1–3 minutes</option><option>5–10 minutes</option><option>10–20 minutes</option></select></div>
+   <div class="field"><label>Visual style</label><select id="videoStyle"><option>Realistic cinematic live action</option><option>Professional commercial</option><option>Documentary style</option><option>Fast-paced social media edit</option><option>Clean motion graphics</option></select></div>
+   <div class="field"><label>Extra instructions (optional)</label><textarea id="videoDirection" placeholder="Audience, tone, language, call to action, visual details..."></textarea></div>
+   <button class="primary-btn" id="generateVideoBrief">✦ Generate video idea and script</button>
+   <div class="output-box studio-output"><div class="result" id="videoOutput"></div></div>
+   <div class="toolbar" style="margin-top:10px"><button class="secondary-btn" onclick="copyOutput('videoOutput')">Copy script</button><button class="secondary-btn" id="saveVideoDraft">Save video draft</button></div>
+   <div class="studio-approval">
+    <h3>Final review — standalone video</h3>
+    <p>Review the generated script and approve it when you're happy. This approves the creative script only; an actual rendered video still needs a connected video-generation service.</p>
+    <button class="primary-btn" id="approveVideoScript">Approve video script</button>
+    <p id="videoApprovalStatus" aria-live="polite">No video script has been approved yet.</p>
+   </div>
+  </div>
+  <aside class="form-panel"><h2>Video creation tools</h2><div class="studio-checklist"><div><b>Idea and script</b><br>Hooks, narration, scene-by-scene storyboard and call to action.</div><div><b>Visual production</b><br>Live-action scenes, AI presenters, product shots or motion graphics.</div><div><b>Audio</b><br>Voiceovers, dialogue, music and sound effects.</div><div><b>Finishing</b><br>Subtitles, edits, aspect ratios, captions and thumbnails.</div><div><b>Review</b><br>Check quality and approve before publishing.</div></div><p class="notice">This dashboard can currently draft the creative brief and script. It cannot render a video file until a video-generation service is connected and configured.</p></aside>
+ </div>
+</section>
+
+<!-- SOCIAL PUBLISHING -->
+<section class="page" id="page-publishing">
+ <div class="section-title"><div><h1>Social Media Control Centre</h1><p>Prepare content for all four dedicated AI media accounts.</p></div><span class="studio-status">Publishing APIs not connected</span></div>
+ <div class="studio-hero"><h2>One publishing hub. Four platforms.</h2><p>Movie episodes and standalone videos will be prepared for TikTok, Facebook, Instagram and YouTube. Nothing should publish without your final approval.</p></div>
+ <div class="two-col">
+  <div class="form-panel"><h2>Choose publishing channels</h2><div class="platform-picks"><label><input type="checkbox" checked disabled> TikTok</label><label><input type="checkbox" checked disabled> Facebook</label><label><input type="checkbox" checked disabled> Instagram</label><label><input type="checkbox" checked disabled> YouTube</label></div><div class="field"><label>Content type</label><select id="publishContentType"><option>Movie episode</option><option>Standalone video</option><option>YouTube long-form video</option><option>Trailer / teaser</option></select></div><div class="field"><label>Caption / publishing notes</label><textarea id="publishNotes" placeholder="Add a caption, series title, episode number or notes..."></textarea></div><div class="status-note">Publishing schedule target: 5–10 approved episodes/videos per day, spread across 2–3 series where appropriate. Actual posting limits and formats depend on each platform's approved API and account permissions.</div></div>
+  <div class="form-panel"><h2>Approval and connection status</h2><div class="studio-checklist"><div><b>Idea approval</b><br>Required before movie or video production begins.</div><div><b>Finished content approval</b><br>Required before scheduling or publishing.</div><div><b>YouTube</b><br>Shorts, long-form uploads, titles, thumbnails and series playlists where supported.</div><div><b>TikTok, Facebook and Instagram</b><br>Short-form publishing, captions and performance tracking where API access permits.</div></div><p class="notice">Connected notification email: <strong>kingsvg83@gmail.com</strong>. Google email connection is recognised by this dashboard. Review alerts and publishing confirmations are directed to this address.</p></div>
+ </div>
+ <div class="form-panel" style="margin-top:14px">
+  <div class="panel-head"><h3>Movie &amp; Video Library / Review Queue</h3><button class="text-link" id="refreshStudioLibrary">Refresh</button></div>
+  <p class="notice">This library stores approved concepts, scripts and review statuses in this browser. It does not upload files or publish to social platforms. Your approved TikTok, Facebook, Instagram and YouTube workflow will be connected after the relevant official API authorisations are configured.</p>
+  <div id="studioLibrary" class="studio-library-list"><div class="studio-library-empty">Your saved movie concepts, episode scripts and video drafts will appear here.</div></div>
+ </div>
+</section>
+
+<!-- MARKETS -->
+<section class="page" id="page-markets">
+<div class="section-title"><div><h1>Forex & Crypto</h1><p>Market overview, risk calculations and analysis prompts — not live trading.</p></div></div>
+<div class="two-col"><div class="form-panel"><h2>Risk Amount Calculator</h2><div class="field"><label>Account balance (R)</label><input type="number" id="riskBalance" value="1000" min="0" step="any"></div><div class="field"><label>Risk per trade (%)</label><input type="number" id="riskPercent" value="1" min="0" max="100" step=".1"></div><div class="field"><label>Stop-loss distance (points or pips, for your own reference)</label><input type="number" id="riskDistance" value="100" min="0" step="any"></div><button class="primary-btn" id="calculateRisk">Calculate risk amount</button><div class="output-box"><div class="result" id="riskOutput">Risk amount: R10.00 at 1% of R1,000. This does not calculate lot size because pip value, contract specifications and instrument differ by broker.</div></div><p class="notice">Educational only. Confirm contract size, tick value, leverage and margin with your broker. No trading orders are sent.</p></div><div class="form-panel"><h2>Ask AI to analyse a market</h2><div class="field"><label>Instrument</label><select id="marketInstrument"><option>XAUUSD (Gold)</option><option>EURUSD</option><option>GBPUSD</option><option>USDCAD</option><option>USDZAR</option><option>US30</option><option>NASDAQ</option><option>GER30</option><option>BTCUSD</option><option>ETHUSD</option></select></div><div class="field"><label>Timeframe</label><select id="marketTimeframe"><option>M5</option><option selected>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option></select></div><div class="field"><label>Paste current observations or chart notes</label><textarea id="marketNotes" placeholder="Price, trend, support/resistance, indicators or your chart observations..."></textarea></div><button class="primary-btn" id="analyseMarket">Create analysis checklist</button><div class="output-box"><div class="result" id="marketOutput"></div></div></div></div>
+<div class="panel" style="margin-top:14px"><h3>Market overview</h3><p class="notice">The figures on Home are illustrative demo values. No live quote feed, broker connection, signals or MT5 trading is connected in this version.</p><div id="marketTableRows"></div></div>
+</section>
+
+<!-- EMAIL -->
+<section class="page" id="page-email">
+<div class="section-title"><div><h1>Email Centre</h1><p>Read your inbox, review suggested replies and send only when you approve.</p></div></div>
+<div class="email-grid">
+ <div class="form-panel">
+  <h2>Email Draft Assistant</h2>
+  <div class="field"><label>Task</label><select id="emailTask"><option>Write a new email</option><option>Reply to an email</option><option>Follow-up email</option><option>Professional application email</option><option>Customer support response</option></select></div>
+  <div class="field"><label>Recipient / context</label><input id="emailRecipient" placeholder="e.g. lecturer, customer, employer"></div>
+  <div class="field"><label>Subject (optional)</label><input id="emailSubject" placeholder="Email subject"></div>
+  <div class="field"><label>Key details / original email</label><textarea id="emailDetails" placeholder="Paste the email or describe what you need to say..."></textarea></div>
+  <div class="field"><label>Tone</label><select id="emailTone"><option>Professional and polite</option><option>Friendly</option><option>Firm but respectful</option><option>Short and direct</option></select></div>
+  <button class="primary-btn" id="generateEmail">Draft email</button><div class="output-box"><div class="result" id="emailOutput"></div></div>
+  <div class="toolbar" style="margin-top:10px"><button class="secondary-btn" onclick="copyOutput('emailOutput')">Copy draft</button><button class="secondary-btn" onclick="downloadOutput('emailOutput','guptarfam-email.txt')">Download draft</button></div>
+ </div>
+ <div class="email-right">
+  <div class="form-panel"><div class="panel-head"><h2>Gmail connection</h2><span class="email-pill" id="gmailConnectionBadge">Checking…</span></div>
+   <p class="notice" id="gmailConnectionText">Connect Google to load your real inbox.</p>
+   <div class="toolbar"><button class="primary-btn" id="connectGmail">Connect / Reconnect Gmail</button><button class="secondary-btn" id="refreshGmail">Refresh inbox</button></div>
+   <p class="notice">Connected account: <strong id="gmailConnectedAddress">Not verified</strong></p>
+  </div>
+  <div class="form-panel"><div class="panel-head"><h2>Inbox</h2><span class="email-count" id="gmailInboxCount">0 messages</span></div><div id="gmailInbox" class="email-list"><div class="email-empty">Connect Gmail, then refresh.</div></div></div>
+  <div class="form-panel"><div class="panel-head"><h2>Reply approval queue</h2><span class="email-count" id="gmailApprovalCount">0 pending</span></div>
+   <p class="notice">Suggested replies wait here for your review. Nothing is sent automatically.</p>
+   <div id="gmailApprovals" class="email-list"><div class="email-empty">No approval requests loaded yet.</div></div>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- BUSINESS -->
+<section class="page" id="page-business">
+<div class="section-title"><div><h1>Business Hub</h1><p>Turn ideas into realistic business plans and action steps.</p></div></div>
+<div class="tool-layout"><div class="form-panel"><h2>Business Strategist</h2><div class="field"><label>What are you building?</label><input id="businessIdea" placeholder="e.g. a small AI content agency for local businesses"></div><div class="field"><label>Starting budget</label><select id="businessBudget"><option>R0 / free tools only</option><option>Under R500</option><option>R500–R2,000</option><option>R2,000+</option></select></div><div class="field"><label>Goal</label><select id="businessGoal"><option>Validate the idea</option><option>Find first customers</option><option>Create a business plan</option><option>Build a service offer</option><option>Plan pricing</option><option>Marketing strategy</option></select></div><div class="field"><label>Extra context</label><textarea id="businessContext" placeholder="Skills, audience, timeline or constraints"></textarea></div><button class="primary-btn" id="generateBusiness">Build my plan</button><div class="output-box"><div class="result" id="businessOutput"></div></div><div class="toolbar" style="margin-top:10px"><button class="secondary-btn" onclick="copyOutput('businessOutput')">Copy plan</button><button class="secondary-btn" onclick="downloadOutput('businessOutput','guptarfam-business-plan.txt')">Download plan</button></div></div><aside class="form-panel"><h2>Plan → Build → Review</h2><div class="status-note">A practical plan should include: target customer, problem, offer, free or low-cost tools, first outreach steps, a simple budget, risks, and a way to measure progress.</div></aside></div>
+</section>
+
+<!-- AUTOMATION -->
+<section class="page" id="page-automation">
+<div class="section-title"><div><h1>Automation Lab</h1><p>Design workflows with human approval checkpoints.</p></div></div>
+<div class="tool-layout"><div class="form-panel"><h2>Workflow Designer</h2><div class="field"><label>Task to automate</label><input id="automationTask" placeholder="e.g. turn one video into several social posts"></div><div class="field"><label>Available tools</label><input id="automationTools" placeholder="e.g. Google Drive, Make, Zapier, free tools"></div><div class="field"><label>Desired outcome</label><input id="automationGoal" placeholder="e.g. save 3 hours per week"></div><button class="primary-btn" id="generateAutomation">Design workflow</button><div class="output-box"><div class="result" id="automationOutput"></div></div></div><aside class="form-panel"><h2>Automation status</h2><div class="status-note">This tool generates workflow plans only. It does not run tasks in the background or connect external apps automatically. External integrations and permissions must be configured separately.</div></aside></div>
+</section>
+
+<!-- NEWS -->
+<section class="page" id="page-news">
+<div class="section-title"><div><h1>News & Trends</h1><p>Research topics and create a review checklist before relying on headlines.</p></div></div>
+<div class="tool-layout"><div class="form-panel"><h2>Research Brief</h2><div class="field"><label>Topic or question</label><input id="newsTopic" placeholder="e.g. AI content tools for small businesses"></div><div class="field"><label>What do you need?</label><select id="newsType"><option>Summarise the topic and explain what to verify</option><option>Generate content ideas around this trend</option><option>Create a research checklist</option><option>Compare arguments and risks</option></select></div><button class="primary-btn" id="generateNews">Prepare research brief</button><div class="output-box"><div class="result" id="newsOutput"></div></div></div><aside class="form-panel"><h2>Source reminder</h2><p style="line-height:1.7;color:var(--muted)">This dashboard does not have a live news feed. Ask for a research plan or verify recent claims with trusted, current sources before publishing or trading.</p></aside></div>
+</section>
+
+<!-- PLANNER -->
+<section class="page" id="page-planner">
+<div class="section-title"><div><h1>Tasks & Planner</h1><p>Generate a realistic content calendar and keep a local checklist.</p></div></div>
+<div class="two-col"><div class="form-panel"><h2>Content Calendar</h2><div class="field"><label>Platform</label><select id="plannerPlatform"><option>YouTube</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>Multiple platforms</option></select></div><div class="field"><label>Niche</label><input id="plannerNiche" placeholder="e.g. AI tools for small businesses"></div><div class="field"><label>Duration</label><select id="plannerDuration"><option>7 days</option><option>14 days</option><option>30 days</option></select></div><button class="primary-btn" id="generateCalendar">Generate calendar</button><div class="output-box"><div class="result" id="plannerOutput"></div></div></div><div class="form-panel"><h2>My task checklist</h2><div class="field"><label>New task</label><input id="newTask" placeholder="What do you need to do?"></div><button class="primary-btn" id="addTask">Add task</button><div id="taskList" style="margin-top:14px"></div><p class="notice">Tasks are saved in this browser on this device only.</p></div></div>
+</section>
+
+<!-- PROJECTS / SETTINGS -->
+<section class="page" id="page-projects">
+<div class="section-title"><div><h1>Projects & Settings</h1><p>Manage your assistant connection and see what this dashboard supports.</p></div></div>
+<div class="two-col"><div class="form-panel"><h2>AI connection</h2><div class="field"><label>Cloudflare Worker chat endpoint</label><input id="endpointInput" value="https://royal-sun-2085.kingsvg83.workers.dev/chat"></div><button class="primary-btn" id="saveEndpoint">Save endpoint</button><button class="secondary-btn" id="testConnection" style="margin-left:6px">Test connection</button><p class="notice">Endpoint is saved in this browser. Do not place secret API keys in this public HTML file. Keep provider keys on your server/Worker.</p><div class="output-box"><div class="result" id="connectionOutput"></div></div></div><div class="form-panel"><h2>Feature connection status</h2><div class="status-note">AI chat: connects to your configured Worker endpoint.<br>Friendly male-style voice: uses a suitable English voice available in your browser, if supported.<br>Content, business, email and planning: AI-generated drafts via chat endpoint.<br>Live prices and news: not connected.<br>Movie/video rendering: not connected; studio drafts use the AI chat endpoint.<br>Social publishing: not connected; TikTok, Facebook, Instagram and YouTube APIs need authorisation.<br>Google email connection: connected.<br>Notification address: kingsvg83@gmail.com.<br>Email inbox and sending: available through the connected Worker, with approval before sending.<br>Forex broker/MT5 execution: not connected.<br>Background automation: not connected.</div></div></div>
+</section>
+<div class="footer">© 2026 Fhatuwani Muungulwa · GuptarFam AI. All rights reserved.</div>
+</main>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+
+/* =========================================================
+   GUPTARFAM AI — DASHBOARD SETTINGS
+   Keep provider API secrets inside your Cloudflare Worker.
+========================================================= */
+const DEFAULT_AI_ENDPOINT = "https://royal-sun-2085.kingsvg83.workers.dev/chat";
+const CREATOR_IDENTITY = `You are GuptarFam AI, the personal AI assistant and command centre created by Fhatuwani Muungulwa, who likes to be addressed as "Savage, My Creator".
+
+PERSONALITY AND ROLE:
+- Be warm, friendly, natural, helpful and conversational.
+- Do not greet the user in every reply. Answer the user's actual, latest request directly.
+- Do not begin every response with "At your service", "Savage, My Creator", or a system-status message. Use the creator title occasionally only when it naturally fits.
+- Keep answers clear, practical and concise unless the user asks for detail.
+- Do not provide programming, coding, Java, debugging, software-development lessons, study plans, tutoring, quizzes or course guidance. These are not features of GuptarFam AI. If asked for these services, briefly explain that GuptarFam AI is focused on business, content, market information, everyday assistance and automation planning.
+- Answer general questions directly without turning them into lessons or courses. Do not assume the user is asking about school or studying.
+- Help build GuptarFam AI into a capable AI agency and command centre, including content creation, social media strategy, business planning, email drafts, market information and automation planning.
+- Never claim an email was sent, content was published, a trade was executed, an app was connected, or an external action was completed unless a real integration confirms success.
+- Be honest when a feature is only a prototype or needs an API, permission, live data source or external integration.
+- Do not pretend to have live weather, market prices, breaking news, account access or background automation unless those capabilities are actually connected.`;
+let AI_ENDPOINT = localStorage.getItem("gf_ai_endpoint") || DEFAULT_AI_ENDPOINT;
+let voiceRepliesEnabled = localStorage.getItem("gf_voice_enabled") !== "false";
+let recognition = null;
+let isListening = false;
+let toastTimer = null;
+let chatHistory = [];
+const pageTitles = {home:"Home",assistant:"AI Assistant",content:"Content Studio",movies:"AI Movie Studio",videos:"AI Video Studio",publishing:"Social Publishing",markets:"Forex & Crypto",email:"Email Centre",business:"Business Hub",automation:"Automation Lab",news:"News & Trends",planner:"Tasks & Planner",projects:"Projects & Settings"};
+
+function byId(id){return document.getElementById(id)}
+function showToast(message){const toast=byId("toast");if(!toast)return;toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2800)}
+function navigate(page){
+  const target=byId("page-"+page);
+  if(!target){showToast("That section could not be found.");return}
+  // Save in three places: browser storage, the URL query, and the URL hash.
+  // The query parameter survives a normal reload even if browser storage is blocked.
+  try{localStorage.setItem("gf_last_page",page)}catch(error){}
+  try{sessionStorage.setItem("gf_last_page",page)}catch(error){}
+  try{
+    const url=new URL(location.href);
+    url.searchParams.set("section",page);
+    url.hash="";
+    history.replaceState({section:page},"",url.pathname+url.search);
+  }catch(error){
+    try{history.replaceState({section:page},"",location.pathname+location.search+"#section="+encodeURIComponent(page))}catch(ignore){}
+  }
+  document.querySelectorAll(".page").forEach(section=>section.classList.remove("active"));
+  target.classList.add("active");
+  document.querySelectorAll(".nav-button").forEach(button=>button.classList.toggle("active",button.dataset.page===page));
+  const title=byId("topbarTitle");if(title)title.textContent=pageTitles[page]||"GuptarFam AI";
+  byId("sidebar").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(page==="assistant" && window.innerWidth>720)setTimeout(()=>byId("chatInput")?.focus(),150);
+}
+document.querySelectorAll(".nav-button").forEach(button=>button.addEventListener("click",()=>navigate(button.dataset.page)));
+document.querySelectorAll(".feature-card[onclick]").forEach(card=>card.setAttribute("role","button"));
+byId("mobileMenu").addEventListener("click",()=>byId("sidebar").classList.toggle("open"));
+byId("notificationBtn").addEventListener("click",()=>showToast("You're all caught up, Savage."));
+byId("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){const q=e.target.value.toLowerCase();const pages=[["assistant",["assistant","chat","ask","jarvis"]],["movies",["movie","film","series","episode"]],["videos",["video","reel","short","advert"]],["publishing",["publish","social","tiktok","facebook","instagram","youtube"]],["content",["content","post","script"]],["markets",["forex","crypto","gold","market","xauusd"]],["email",["email","mail","reply"]],["business",["business","plan","agency"]],["automation",["automation","workflow"]],["news",["news","trend"]],["planner",["task","calendar","planner"]],["projects",["project","setting"]]];const match=pages.find(p=>p[1].some(word=>q.includes(word)));if(match)navigate(match[0]);else navigate("assistant");byId("chatInput").value=e.target.value;byId("globalSearch").value="";if(!match)sendChat()}});
+
+function addActivity(title,detail="Just now"){
+ const list=byId("activityList");const item=document.createElement("div");item.className="activity-item";
+ const icon=document.createElement("span");icon.className="mini-icon";icon.textContent="✦";
+ const content=document.createElement("div");const strong=document.createElement("strong");strong.textContent=title;const small=document.createElement("small");small.textContent=detail;content.append(strong,small);item.append(icon,content);list.prepend(item);
+ while(list.children.length>5)list.lastElementChild.remove();
+}
+function addChatBubble(text,who="ai"){
+ const bubble=document.createElement("div");bubble.className="bubble "+who;bubble.textContent=text;byId("chatLog").appendChild(bubble);byId("chatLog").scrollTop=byId("chatLog").scrollHeight;return bubble;
+}
+function loadChat(){
+ const saved=localStorage.getItem("gf_chat_history");
+ if(saved){try{chatHistory=JSON.parse(saved)}catch{chatHistory=[]}}
+ if(!Array.isArray(chatHistory))chatHistory=[];
+ if(chatHistory.length){chatHistory.slice(-40).forEach(m=>addChatBubble(m.content,m.role==="user"?"user":"ai"))}
+ else {
+  const welcome="Welcome back, Savage, My Creator. 👑🔥\n\nI'm GuptarFam AI, your personal AI assistant. I'm here to help with your AI agency, content, business ideas, research and everyday questions.\n\nWhat would you like help with today?";
+  addChatBubble(welcome,"ai");chatHistory.push({role:"assistant",content:welcome});saveChat();
+ }
+}
+function saveChat(){try{localStorage.setItem("gf_chat_history",JSON.stringify(chatHistory.slice(-80)))}catch(e){}}
+async function askAI(prompt){
+ const endpoint=(AI_ENDPOINT||DEFAULT_AI_ENDPOINT).trim();
+ const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:CREATOR_IDENTITY+"\n\nIMPORTANT RESPONSE RULES: Answer the current request directly and completely. Do not add a greeting, creator-title salutation, welcome message, or system-status line unless the user is explicitly greeting you. Never say 'At your service' or 'What shall we build today?' as a default opening. For weather and other current facts, be honest if no live data source is connected.\n\nCURRENT REQUEST:\n"+prompt})});
+ if(!response.ok)throw new Error("AI request failed ("+response.status+"). Check your Worker endpoint and browser connection.");
+ const data=await response.json();
+ const reply=data.reply??data.response??data.result??data.message;
+ if(typeof reply!=="string"||!reply.trim())throw new Error("The AI returned an empty response. Check your Worker response format.");
+ return reply.trim();
+}
+async function sendChat(){
+ const input=byId("chatInput");const prompt=input.value.trim();if(!prompt)return;
+ input.value="";input.style.height="44px";
+ addChatBubble(prompt,"user");chatHistory.push({role:"user",content:prompt});saveChat();addActivity("Asked GuptarFam AI","Just now");
+ byId("sendBtn").disabled=true;byId("voiceStatus").textContent="Thinking…";
+ const waiting=addChatBubble("One moment, Savage. I'm working on that…","ai");
+ try{const reply=removeRepeatedGreeting(await askAI(prompt));waiting.textContent=reply;chatHistory.push({role:"assistant",content:reply});saveChat();if(voiceRepliesEnabled)speak(reply)}
+ catch(error){waiting.textContent="I couldn't reach the AI service. "+error.message+"\n\nCheck the Worker endpoint in Projects & Settings and confirm the Worker is online. Your dashboard is still running, but an AI response requires the backend connection.";showToast("AI connection needs checking.");}
+ finally{byId("sendBtn").disabled=false;byId("voiceStatus").textContent=isListening?"Listening…":"Ready · Tap the microphone to speak";input.focus()}
+}
+byId("sendBtn").addEventListener("click",sendChat);
+byId("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}});
+byId("chatInput").addEventListener("input",e=>{e.target.style.height="44px";e.target.style.height=Math.min(e.target.scrollHeight,130)+"px"});
+byId("clearChat").addEventListener("click",()=>{chatHistory=[];byId("chatLog").replaceChildren();const note="Chat cleared. What can I help you with?";addChatBubble(note,"ai");chatHistory.push({role:"assistant",content:note});saveChat();showToast("Chat history cleared.")});
+
+function getEnglishVoice(){
+ if(!("speechSynthesis" in window))return null;
+ const voices=window.speechSynthesis.getVoices();
+ const english=voices.filter(v=>/^en([_-]|$)/i.test(v.lang));
+ // Prefer familiar, natural-sounding English male voices when the device offers them.
+ // The exact voice depends on the browser and voices installed on the device.
+ const preferredNames=["alex","daniel","oliver","arthur","thomas","ryan","guy","james","david","matthew","aaron","lee","rishi","george","mark"];
+ for(const name of preferredNames){const match=english.find(v=>v.name.toLowerCase().includes(name));if(match)return match;}
+ return english.find(v=>/^en[-_]GB/i.test(v.lang)) || english.find(v=>/^en[-_]ZA/i.test(v.lang)) || english.find(v=>/^en[-_]US/i.test(v.lang)) || english[0] || null;
+}
+function removeRepeatedGreeting(text){
+ let reply=String(text||"").trim();
+ // Strip familiar welcome/system-status openers if the model repeats them on ordinary questions.
+ reply=reply.replace(/^(?:(?:hi|hello|hey)[,! .-]*\s*)?(?:at your service[,! ]+)?(?:savage[, ]+my creator[.! 👑🔥]*)?\s*(?:guptarfam ai systems (?:are|stand) (?:ready|online)[.! ]*)?(?:what shall we build today[,! ]*(?:my creator)?[?! .]*)?/i,"").trim();
+ reply=reply.replace(/^(?:welcome back[,! ]+)?savage[, ]+my creator[.! 👑🔥]*\s*/i,"").trim();
+ return reply || "I'm here to help. Could you say a little more about what you need?";
+}
+function speak(text){
+ if(!("speechSynthesis" in window)){showToast("Speech playback isn't supported in this browser.");return}
+ window.speechSynthesis.cancel();
+ const clean=String(text).replace(/```[\s\S]*?```/g,"Code block omitted from voice reply.").replace(/https?:\/\/\S+/g,"link").replace(/[*#`_]/g," ").slice(0,3500);
+ const utterance=new SpeechSynthesisUtterance(clean);const voice=getEnglishVoice();if(voice)utterance.voice=voice;utterance.lang=voice?.lang||"en-GB";utterance.rate=Number(byId("voiceRate").value||.98);utterance.pitch=Number(byId("voicePitch").value||.96);utterance.volume=1;
+ window.speechSynthesis.speak(utterance);
+}
+function testVoice(){const was=voiceRepliesEnabled;voiceRepliesEnabled=true;updateVoiceControls();speak("Hi! It is good to hear from you. I am here and ready to help. What would you like to work on?");if(!was)showToast("Friendly voice test started.");}
+function updateVoiceControls(){byId("voiceToggle").textContent=voiceRepliesEnabled?"🔊 Voice replies: On":"🔇 Voice replies: Off";localStorage.setItem("gf_voice_enabled",String(voiceRepliesEnabled))}
+byId("voiceToggle").addEventListener("click",()=>{voiceRepliesEnabled=!voiceRepliesEnabled;updateVoiceControls();if(!voiceRepliesEnabled&&"speechSynthesis"in window)window.speechSynthesis.cancel();showToast(voiceRepliesEnabled?"Voice replies enabled.":"Voice replies disabled.")});
+byId("testVoice").addEventListener("click",testVoice);
+byId("speakGreeting").addEventListener("click",()=>speak("Hi! Welcome back. I am here and ready to help. What would you like to work on?"));
+function setupRecognition(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){byId("micBtn").title="Speech recognition is not supported in this browser";showToast("Microphone speech recognition may not be supported here. Try Chrome.");return}
+ if(isListening){recognition?.stop();return}
+ recognition=new SpeechRecognition();recognition.lang="en-ZA";recognition.interimResults=false;recognition.maxAlternatives=1;
+ recognition.onstart=()=>{isListening=true;byId("micBtn").classList.add("active");byId("voiceStatus").textContent="Listening… Speak now."};
+ recognition.onresult=e=>{const text=e.results[0][0].transcript;byId("chatInput").value=text;sendChat()};
+ recognition.onerror=e=>showToast("Microphone: "+(e.error||"could not start"));
+ recognition.onend=()=>{isListening=false;byId("micBtn").classList.remove("active");byId("voiceStatus").textContent="Ready · Tap the microphone to speak"};
+ try{recognition.start()}catch(e){showToast("Could not start microphone. Check browser permission.")}
+}
+byId("micBtn").addEventListener("click",setupRecognition);
+if("speechSynthesis"in window)window.speechSynthesis.onvoiceschanged=()=>getEnglishVoice();
+
+async function runTool(prompt,outputId){
+ const output=byId(outputId);output.textContent="Working on it, Savage, My Creator…";
+ try{const reply=await askAI(prompt);output.textContent=reply;addActivity("Generated "+(pageTitles[document.querySelector(".page.active")?.id?.replace("page-","")]||"AI result"),"Just now");}
+ catch(error){output.textContent="I couldn't reach the AI service. "+error.message+"\n\nCheck Projects & Settings for the Worker endpoint. No external action was performed."}
+}
+function copyOutput(id){const text=byId(id).textContent.trim();if(!text){showToast("There is no result to copy yet.");return}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>showToast("Copied to clipboard.")).catch(()=>fallbackCopy(text));else fallbackCopy(text)}
+function fallbackCopy(text){const el=document.createElement("textarea");el.value=text;document.body.appendChild(el);el.select();try{document.execCommand("copy");showToast("Copied to clipboard.")}catch(e){showToast("Select and copy the text manually.")}el.remove()}
+function downloadOutput(id,filename){const text=byId(id).textContent.trim();if(!text){showToast("There is no result to download yet.");return}const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+byId("generateContent").addEventListener("click",()=>{const niche=byId("contentNiche").value.trim();if(!niche){showToast("Enter your niche or topic first.");return}runTool("Create content for a South African creator.\nPlatform: "+byId("contentPlatform").value+"\nContent type: "+byId("contentType").value+"\nNiche/topic: "+niche+"\nTone/audience: "+(byId("contentTone").value||"clear, engaging, beginner-friendly")+"\nExtra instructions: "+(byId("contentExtra").value||"none")+"\nGive a useful, original draft with clear structure. Avoid unsupported claims, and do not claim it has been published.","contentOutput")});
+byId("calculateRisk").addEventListener("click",()=>{const balance=Number(byId("riskBalance").value),pct=Number(byId("riskPercent").value),distance=Number(byId("riskDistance").value);if(!Number.isFinite(balance)||!Number.isFinite(pct)||!Number.isFinite(distance)||balance<0||pct<0||pct>100||distance<0){byId("riskOutput").textContent="Enter valid non-negative values. Risk percent must be between 0 and 100.";return}const amount=balance*pct/100;byId("riskOutput").textContent="Account balance: R"+balance.toLocaleString("en-ZA",{maximumFractionDigits:2})+"\nRisk percentage: "+pct+"%\nMaximum planned loss at stop-loss: R"+amount.toLocaleString("en-ZA",{maximumFractionDigits:2})+"\nStop-loss distance entered: "+distance+"\n\nThis is the risk amount only. It does not calculate lot size or account for spread, slippage, commissions or gaps."});
+byId("analyseMarket").addEventListener("click",()=>{runTool("Provide an educational market analysis checklist, not a prediction or trade signal.\nInstrument: "+byId("marketInstrument").value+"\nTimeframe: "+byId("marketTimeframe").value+"\nUser-provided observations: "+(byId("marketNotes").value.trim()||"None provided")+"\nSeparate observed facts from assumptions. Explain trend, key levels if supplied, possible scenarios, invalidation, risk management and what further data is needed. Do not invent live prices or guarantee profit.","marketOutput")});
+byId("generateEmail").addEventListener("click",()=>{const details=byId("emailDetails").value.trim();if(!details){showToast("Add the key details or original email first.");return}runTool("Draft an email only; do not send it.\nTask: "+byId("emailTask").value+"\nRecipient/context: "+byId("emailRecipient").value+"\nSubject: "+byId("emailSubject").value+"\nTone: "+byId("emailTone").value+"\nDetails/original email:\n"+details+"\nWrite a polished draft with a suitable subject if needed. Do not invent facts.","emailOutput")});
+const GOOGLE_API_BASE="https://royal-sun-2085.kingsvg83.workers.dev";
+const GOOGLE_SESSION_KEY="gf_google_session",GOOGLE_EMAIL_KEY="gf_google_email";
+let gmailBusy=false;
+function gmailSession(){return localStorage.getItem(GOOGLE_SESSION_KEY)||""}
+function setGmailStatus(connected,email,message){const badge=byId("gmailConnectionBadge");badge.textContent=connected?"Connected":"Not connected";badge.className="email-pill "+(connected?"connected":"disconnected");byId("gmailConnectedAddress").textContent=email||"Not verified";byId("gmailConnectionText").textContent=message||(connected?"Google session verified.":"Connect Google to load your inbox.");}
+async function gmailRequest(path,options={}){const headers={...(options.headers||{}),Authorization:"Bearer "+gmailSession()};const response=await fetch(GOOGLE_API_BASE+path,{...options,headers});let data={};try{data=await response.json()}catch(e){}if(!response.ok){if(response.status===401){const savedEmail=localStorage.getItem(GOOGLE_EMAIL_KEY)||"Google account";setGmailStatus(false,savedEmail,"Your saved Gmail session needs reconnecting. Your connected email address has been kept.");}throw new Error(data.error||data.details||("Gmail request failed ("+response.status+")."));}return data;}
+function emailEl(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
+function renderInbox(messages){const root=byId("gmailInbox");root.replaceChildren();byId("gmailInboxCount").textContent=messages.length+" messages";if(!messages.length){root.append(emailEl("div","email-empty","Inbox connected, but no messages matched the recent inbox search."));return;}messages.forEach(m=>{const card=emailEl("article","email-item");card.append(emailEl("h4","",m.subject||"(No subject)"),emailEl("div","email-meta",(m.unread?"UNREAD · ":"")+(m.from||"Unknown sender")+" · "+(m.date||"Date unavailable")),emailEl("div","email-meta",m.snippet||""));const body=emailEl("div","email-body",m.body||m.snippet||"Message body unavailable.");body.hidden=true;const toggle=emailEl("button","secondary-btn","Show message");toggle.type="button";toggle.addEventListener("click",()=>{body.hidden=!body.hidden;toggle.textContent=body.hidden?"Show message":"Hide message"});card.append(toggle,body);root.append(card);});}
+function renderApprovals(items){const root=byId("gmailApprovals");root.replaceChildren();byId("gmailApprovalCount").textContent=items.length+" pending";if(!items.length){root.append(emailEl("div","email-empty","No pending reply approvals. The scheduled review process may take a few minutes to scan new messages."));return;}items.forEach(item=>{const card=emailEl("article","email-item");card.append(emailEl("h4","",item.subject||"(No subject)"),emailEl("div","email-meta","From: "+(item.from||"Unknown sender")+" · "+(item.date||"Date unavailable")),emailEl("div","email-meta","Review: "+(item.reason||"Please review.")+" · "+(item.category||"approval")),emailEl("div","email-body",item.body||"No message body returned."));const reply=document.createElement("textarea");reply.value=item.draft||"";reply.setAttribute("aria-label","Review and edit suggested reply");reply.placeholder="Review or write your reply…";card.append(reply);const actions=emailEl("div","email-actions");const send=emailEl("button","primary-btn","Approve & send reply");send.type="button";send.addEventListener("click",async()=>{if(!reply.value.trim()){showToast("Add a reply before approving.");return;}if(!confirm("Send this reply to "+(item.from||"the sender")+"? This sends a real email."))return;send.disabled=true;send.textContent="Sending…";try{await gmailRequest("/google/gmail/approve-reply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messageId:item.messageId,body:reply.value.trim()})});showToast("Google confirmed the reply was sent.");await refreshGmail();}catch(e){showToast(e.message);send.disabled=false;send.textContent="Approve & send reply";}});const dismiss=emailEl("button","secondary-btn","Dismiss");dismiss.type="button";dismiss.addEventListener("click",async()=>{if(!confirm("Dismiss this suggestion? No email will be sent."))return;dismiss.disabled=true;try{await gmailRequest("/google/gmail/dismiss-approval",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messageId:item.messageId})});showToast("Approval dismissed.");await refreshGmail();}catch(e){showToast(e.message);dismiss.disabled=false;}});actions.append(send,dismiss);card.append(actions);root.append(card);});}
+async function refreshGmail(){if(gmailBusy)return;if(!gmailSession()){setGmailStatus(false,"Not connected","Connect Gmail to load your inbox.");showToast("Connect Gmail first.");return;}gmailBusy=true;byId("refreshGmail").disabled=true;byId("refreshGmail").textContent="Refreshing…";try{const [status,inbox,approvals]=await Promise.all([gmailRequest("/google/status"),gmailRequest("/google/gmail/messages"),gmailRequest("/google/gmail/approvals")]);setGmailStatus(true,status.email||localStorage.getItem(GOOGLE_EMAIL_KEY)||"Google account","Google session verified. Inbox and approval queue are connected.");if(status.email)localStorage.setItem(GOOGLE_EMAIL_KEY,status.email);renderInbox(inbox.messages||[]);renderApprovals(approvals.approvals||[]);}catch(e){showToast(e.message);byId("gmailConnectionText").textContent=e.message;}finally{gmailBusy=false;byId("refreshGmail").disabled=false;byId("refreshGmail").textContent="Refresh inbox";}}
+async function connectGmail(){const button=byId("connectGmail");button.disabled=true;button.textContent="Opening Google…";try{const response=await fetch(GOOGLE_API_BASE+"/google/start",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});const data=await response.json();if(!response.ok||!data.authorizationUrl)throw new Error(data.error||"Could not start Google sign-in.");location.assign(data.authorizationUrl);}catch(e){showToast(e.message);button.disabled=false;button.textContent="Connect / Reconnect Gmail";}}
+function handleGoogleOAuthReturn(){
+ const hashParams=new URLSearchParams(location.hash.replace(/^#/,""));
+ const queryParams=new URLSearchParams(location.search);
+ const token=hashParams.get("google_session")||queryParams.get("google_session");
+ const email=hashParams.get("google_email")||queryParams.get("google_email");
+ const error=hashParams.get("google_error")||queryParams.get("google_error");
+ if(token){
+   try{localStorage.setItem(GOOGLE_SESSION_KEY,token);localStorage.setItem(GOOGLE_EMAIL_KEY,email||"kingsvg83@gmail.com");}catch(e){}
+   history.replaceState(null,"",location.pathname+location.search.replace(/([?&])google_(session|email|error)=[^&]*/g,"$1").replace(/[?&]$/,""));
+   setGmailStatus(true,email||"kingsvg83@gmail.com","Google sign-in completed. Verifying inbox access…");
+ }else if(error){
+   history.replaceState(null,"",location.pathname+location.search);
+   setGmailStatus(false,localStorage.getItem(GOOGLE_EMAIL_KEY)||"kingsvg83@gmail.com","Google connection error: "+error.replace(/\+/g," "));
+ }
+}
+byId("connectGmail").addEventListener("click",connectGmail);byId("refreshGmail").addEventListener("click",refreshGmail);
+
+byId("generateBusiness").addEventListener("click",()=>{const idea=byId("businessIdea").value.trim();if(!idea){showToast("Describe your business idea first.");return}runTool("Help a beginner in South Africa plan a realistic business.\nIdea: "+idea+"\nBudget: "+byId("businessBudget").value+"\nGoal: "+byId("businessGoal").value+"\nContext: "+byId("businessContext").value+"\nInclude target customer, customer problem, simple offer, first 5 steps, free/low-cost tools, risks, how to validate demand, and measurable next actions. Do not guarantee income.","businessOutput")});
+byId("generateAutomation").addEventListener("click",()=>{const task=byId("automationTask").value.trim();if(!task){showToast("Describe the task you want to automate.");return}runTool("Design a practical automation workflow for a beginner.\nTask: "+task+"\nAvailable tools: "+(byId("automationTools").value||"Prefer free tools")+"\nDesired outcome: "+(byId("automationGoal").value||"Save time")+"\nExplain steps, setup, cost, limitations, testing, permissions and human approval checkpoints. Do not claim integrations are already connected.","automationOutput")});
+byId("generateNews").addEventListener("click",()=>{const topic=byId("newsTopic").value.trim();if(!topic){showToast("Enter a topic first.");return}runTool("Prepare a research brief about: "+topic+"\nRequested format: "+byId("newsType").value+"\nDo not pretend to have searched live news. Clearly mark what needs current-source verification. Include useful questions and source types to check.","newsOutput")});
+byId("generateCalendar").addEventListener("click",()=>{const niche=byId("plannerNiche").value.trim();if(!niche){showToast("Enter your content niche first.");return}runTool("Create a practical content calendar for a South African creator.\nPlatform: "+byId("plannerPlatform").value+"\nNiche: "+niche+"\nDuration: "+byId("plannerDuration").value+"\nFor each day provide idea, format, hook, caption/call to action and goal. Keep it realistic for a beginner; do not promise views or income.","plannerOutput")});
+function loadTasks(){let tasks=[];try{tasks=JSON.parse(localStorage.getItem("gf_tasks")||"[]")}catch(e){}if(!Array.isArray(tasks))tasks=[];const list=byId("taskList");list.replaceChildren();tasks.forEach((task,index)=>{const label=document.createElement("label");label.className="goal"+(task.done?" done":"");const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.checked=!!task.done;checkbox.addEventListener("change",()=>{tasks[index].done=checkbox.checked;localStorage.setItem("gf_tasks",JSON.stringify(tasks));loadTasks()});const span=document.createElement("span");span.textContent=task.text;const del=document.createElement("button");del.className="text-link";del.textContent="Remove";del.addEventListener("click",()=>{tasks.splice(index,1);localStorage.setItem("gf_tasks",JSON.stringify(tasks));loadTasks()});label.append(checkbox,span,del);list.append(label)})}
+byId("addTask").addEventListener("click",()=>{const text=byId("newTask").value.trim();if(!text){showToast("Write a task first.");return}let tasks=[];try{tasks=JSON.parse(localStorage.getItem("gf_tasks")||"[]")}catch(e){}tasks.push({text,done:false});localStorage.setItem("gf_tasks",JSON.stringify(tasks));byId("newTask").value="";loadTasks();showToast("Task added.")});
+byId("newTask").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();byId("addTask").click()}});
+
+const demoMarkets={
+ forex:[["🥇","XAUUSD","4,309.12","+0.84%"],["🇪🇺","EURUSD","1.0864","+0.32%"],["🇬🇧","GBPUSD","1.3112","+0.41%"],["🇨🇦","USDCAD","1.3720","-0.18%"]],
+ crypto:[["₿","BTCUSD","108,432.00","+1.26%"],["◆","ETHUSD","3,862.45","+1.12%"],["◎","SOLUSD","—","—"],["✕","XRPUSD","—","—"]],
+ indices:[["🇺🇸","US30","—","+0.42%"],["▥","NASDAQ","—","+0.65%"],["🇩🇪","GER30","—","-0.12%"],["🇺🇸","S&P 500","—","+0.31%"]],
+ commodities:[["🥇","Gold","4,309.12","+0.84%"],["🥈","Silver","—","+0.21%"],["🛢","WTI Oil","—","-0.34%"],["🔥","Natural Gas","—","+0.11%"]]
+};
+function renderMarkets(type="forex"){
+ const rows=demoMarkets[type]||demoMarkets.forex;
+ const markup=rows.map(r=>`<div class="market-row"><span class="coin">${r[0]}</span><span class="market-name">${r[1]}</span><span class="market-value">${r[2]}<span class="change ${r[3].startsWith("-")?"down":""}">${r[3]}</span></span></div>`).join("");
+ byId("homeMarketRows").innerHTML=markup;byId("marketTableRows").innerHTML=markup;
+ document.querySelectorAll("[data-market]").forEach(b=>b.classList.toggle("active",b.dataset.market===type));
+ byId("chartLabel").textContent=type==="crypto"?"BTCUSD (Demo)":type==="indices"?"NASDAQ (Demo)":type==="commodities"?"Gold (Demo)":"XAUUSD (M15)";
+}
+document.querySelectorAll("[data-market]").forEach(b=>b.addEventListener("click",()=>renderMarkets(b.dataset.market)));
+
+byId("saveEndpoint").addEventListener("click",()=>{const endpoint=byId("endpointInput").value.trim();if(!/^https:\/\/.+\/chat\/?$/i.test(endpoint)){showToast("Enter a valid HTTPS Worker URL ending in /chat.");return}AI_ENDPOINT=endpoint;localStorage.setItem("gf_ai_endpoint",endpoint);showToast("AI endpoint saved on this device.")});
+byId("testConnection").addEventListener("click",async()=>{byId("connectionOutput").textContent="Testing chat endpoint…";try{const reply=await askAI("Reply with exactly: GuptarFam AI connection test successful.");byId("connectionOutput").textContent="Connection successful.\n\n"+reply;showToast("AI connection successful.")}catch(e){byId("connectionOutput").textContent="Connection test failed.\n"+e.message+"\n\nConfirm your Worker URL, CORS settings and that POST /chat is enabled.";showToast("Connection test failed.")}});
+
+function saveStudioDraft(type,outputId){
+ const content=byId(outputId)?.textContent?.trim();
+ if(!content){showToast("Generate a draft first.");return}
+ let drafts=[];try{drafts=JSON.parse(localStorage.getItem("gf_studio_drafts")||"[]")}catch(e){}
+ if(!Array.isArray(drafts))drafts=[];
+ drafts.unshift({type,content,createdAt:new Date().toISOString(),status:"Draft — awaiting your review"});
+ localStorage.setItem("gf_studio_drafts",JSON.stringify(drafts.slice(0,50)));
+ addActivity(type+" draft saved locally","Awaiting review");
+ showToast("Draft saved on this device. No video was rendered or published.");
+}
+byId("generateMovieIdeas").addEventListener("click",()=>{
+ const count=Math.max(1,Math.min(30,Number(byId("movieEpisodes").value)||10));
+ const prompt="Act as the original-content development team for GuptarFam AI Movie Studio. Automatically invent 3 distinct, highly engaging and ORIGINAL live-action cinematic short-drama series concepts. Genre preference: "+byId("movieGenre").value+". Proposed episode count for each concept: "+count+" (hard maximum 30). Optional creative direction: "+(byId("movieDirection").value.trim()||"None; surprise me with fresh ideas.")+". For each provide: title, genre, one-line hook, synopsis, main original characters, emotional stakes, first-episode opening hook, season mystery/twist, ending/cliffhanger strategy, and a concise cinematic poster concept. Build connected story arcs, not random clips. Avoid copying existing movies, dramas, characters, scripts, distinctive plots or dialogue. Make the concepts suitable for 1–2 minute episodes and consistent realistic live-action production. Do not claim to have rendered video or researched live trends.";
+ runTool(prompt,"movieOutput");
+});
+byId("saveMovieIdea").addEventListener("click",()=>saveStudioDraft("Movie series concept","movieOutput"));
+byId("generateVideoBrief").addEventListener("click",()=>{
+ const prompt="Act as GuptarFam AI Video Studio. Create one strong, original standalone video concept and a production-ready script. Video type: "+byId("videoType").value+". Topic/product/business: "+(byId("videoTopic").value.trim()||"None; invent an engaging topic")+". Length: "+byId("videoLength").value+". Visual style: "+byId("videoStyle").value+". Extra direction: "+(byId("videoDirection").value.trim()||"None")+". Include title, audience, first 2-second hook, scene-by-scene visual directions with approximate timings, spoken dialogue or voiceover, on-screen text, sound/music direction, ending/call to action, caption, hashtags and thumbnail concept. Make it suitable for the selected platform format. Do not claim to have generated a rendered video file.";
+ runTool(prompt,"videoOutput");
+});
+byId("saveVideoDraft").addEventListener("click",()=>saveStudioDraft("Standalone video","videoOutput"));
+
+function init(){
+ handleGoogleOAuthReturn();
+ byId("endpointInput").value=AI_ENDPOINT;
+ loadChat();updateVoiceControls();renderMarkets("forex");loadTasks();renderStudioLibrary();
+ // Keep the previously connected Gmail address visible, but never label an
+ // expired/unverified session as connected.
+ let savedGmailEmail="kingsvg83@gmail.com";
+ try{savedGmailEmail=localStorage.getItem(GOOGLE_EMAIL_KEY)||savedGmailEmail;}catch(e){}
+ if(gmailSession())setGmailStatus(false,savedGmailEmail,"Checking your saved Google session…");
+ else setGmailStatus(false,savedGmailEmail,"Saved Gmail account. Reconnect to verify access and load the inbox.");
+ if(gmailSession())refreshGmail();
+ document.querySelectorAll(".goal input[type=checkbox]").forEach(cb=>cb.addEventListener("change",()=>cb.parentElement.classList.toggle("done",cb.checked)));
+ // Restore the selected section from the URL first, then session/local storage.
+ let lastPage="home";
+ try{
+   const queryPage=new URLSearchParams(location.search).get("section");
+   const hashParams=new URLSearchParams(location.hash.replace(/^#/,""));
+   const hashPage=hashParams.get("section");
+   const sessionPage=sessionStorage.getItem("gf_last_page");
+   const savedPage=localStorage.getItem("gf_last_page");
+   const candidate=queryPage||hashPage||sessionPage||savedPage;
+   if(candidate && byId("page-"+candidate))lastPage=candidate;
+ }catch(error){}
+ navigate(lastPage);
+}
+init();
+</script>
+</body>
+</html>
