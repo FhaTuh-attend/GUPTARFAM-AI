@@ -279,6 +279,35 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
+/* Emergency-safe navigation: bind before the rest of the dashboard starts. */
+document.addEventListener("click", function(event) {
+  const button = event.target.closest && event.target.closest(".nav-button[data-page]");
+  if (!button) return;
+  const page = button.getAttribute("data-page");
+  const target = document.getElementById("page-" + page);
+  if (!target) {
+    console.error("GuptarFam navigation target missing:", page);
+    return;
+  }
+  event.preventDefault();
+  document.querySelectorAll(".page").forEach(function(section) {
+    section.classList.toggle("active", section === target);
+  });
+  document.querySelectorAll(".nav-button").forEach(function(item) {
+    item.classList.toggle("active", item === button);
+  });
+  const title = document.getElementById("topbarTitle");
+  if (title) title.textContent = button.textContent.trim();
+  const sidebar = document.getElementById("sidebar");
+  if (sidebar) sidebar.classList.remove("open");
+  try {
+    localStorage.setItem("gf_last_page", page);
+    sessionStorage.setItem("gf_last_page", page);
+    history.replaceState({section: page}, "", location.pathname + location.search + "#" + page);
+  } catch (error) {}
+  window.scrollTo({top: 0, behavior: "smooth"});
+}, true);
+
 "use strict";
 
 /* =========================================================
