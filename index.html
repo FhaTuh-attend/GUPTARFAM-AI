@@ -449,7 +449,8 @@ byId("analyseMarket").addEventListener("click",()=>{runTool("Provide an educatio
 byId("generateEmail").addEventListener("click",()=>{const details=byId("emailDetails").value.trim();if(!details){showToast("Add the key details or original email first.");return}runTool("Draft a complete email for the user to review. Do NOT send it. Start with a single line 'Subject: ...', then a blank line, then the email body. Do not add commentary outside the draft.\nTask: "+byId("emailTask").value+"\nRecipient/context: "+byId("emailRecipient").value+"\nSubject supplied by user: "+byId("emailSubject").value+"\nTone: "+byId("emailTone").value+"\nDetails/original email:\n"+details+"\nWrite a polished, natural email. Preserve all supplied facts, do not invent names, dates, promises or attachments. If replying, address the points in the original email.","emailOutput")});
 const GOOGLE_API_BASE="https://royal-sun-2085.kingsvg83.workers.dev";
 const GOOGLE_SESSION_KEY="gf_google_session",GOOGLE_EMAIL_KEY="gf_google_email";
-let gmailBusy=false;\nlet selectedGmailMessage=null;
+let gmailBusy=false;
+let selectedGmailMessage=null;
 function gmailStore(key,value){
   try{if(value)localStorage.setItem(key,value);else localStorage.removeItem(key);}catch(e){}
   try{if(value)sessionStorage.setItem(key,value);else sessionStorage.removeItem(key);}catch(e){}
@@ -579,7 +580,8 @@ function handleGoogleOAuthReturn(){
    setGmailStatus(false,gmailEmail(),"Google connection error: "+error.replace(/\+/g," "));
  }
 }
-byId("connectGmail").addEventListener("click",connectGmail);byId("refreshGmail").addEventListener("click",refreshGmail);\nbyId("gmailGenerateReply").addEventListener("click",generateGmailReplyDraft);byId("gmailSendReply").addEventListener("click",sendSelectedGmailReply);
+byId("connectGmail").addEventListener("click",connectGmail);byId("refreshGmail").addEventListener("click",refreshGmail);
+byId("gmailGenerateReply").addEventListener("click",generateGmailReplyDraft);byId("gmailSendReply").addEventListener("click",sendSelectedGmailReply);
 
 byId("generateBusiness").addEventListener("click",()=>{const idea=byId("businessIdea").value.trim();if(!idea){showToast("Describe your business idea first.");return}runTool("Help a beginner in South Africa plan a realistic business.\nIdea: "+idea+"\nBudget: "+byId("businessBudget").value+"\nGoal: "+byId("businessGoal").value+"\nContext: "+byId("businessContext").value+"\nInclude target customer, customer problem, simple offer, first 5 steps, free/low-cost tools, risks, how to validate demand, and measurable next actions. Do not guarantee income.","businessOutput")});
 byId("generateAutomation").addEventListener("click",()=>{const task=byId("automationTask").value.trim();if(!task){showToast("Describe the task you want to automate.");return}runTool("Design a practical automation workflow for a beginner.\nTask: "+task+"\nAvailable tools: "+(byId("automationTools").value||"Prefer free tools")+"\nDesired outcome: "+(byId("automationGoal").value||"Save time")+"\nExplain steps, setup, cost, limitations, testing, permissions and human approval checkpoints. Do not claim integrations are already connected.","automationOutput")});
