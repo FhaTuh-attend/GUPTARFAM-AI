@@ -567,6 +567,8 @@ async function sendSelectedGmailReply(){
  if(!selectedGmailMessage){status.textContent="Select an email first.";return;}
  const body=byId("gmailReplyDraft").value.trim();
  if(!body){status.textContent="Generate or write a reply before sending.";return;}
+ const messageId=String(selectedGmailMessage.id||selectedGmailMessage.messageId||selectedGmailMessage.gmailMessageId||"").trim();
+ if(!messageId){status.textContent="This inbox item has no Gmail message ID. Refresh the inbox and select the email again.";return;}
  const match=String(selectedGmailMessage.from||"").match(/<([^>]+)>/);
  const to=(match?match[1]:String(selectedGmailMessage.from||"")).trim();
  if(!to.includes("@")){status.textContent="Could not safely identify the sender's email address.";return;}
@@ -576,13 +578,10 @@ async function sendSelectedGmailReply(){
  try{
   const result=await gmailRequest("/google/gmail/reply",{
    method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    messageId:selectedGmailMessage.id,
-    reply:body
-   })
+   body:JSON.stringify({messageId,reply:body})
   });
   if(!result.sent)throw new Error("Gmail did not confirm sending.");
-  status.textContent="Email sent successfully. Gmail message ID: "+result.id;
+  status.textContent="Email sent successfully. Gmail message ID: "+(result.messageId||result.id||"confirmed");
   byId("gmailReplyState").textContent="Sent";
   showToast("Email sent successfully.");
   byId("gmailReplyDraft").value="";
