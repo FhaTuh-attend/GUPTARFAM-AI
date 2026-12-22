@@ -347,14 +347,27 @@ function loadChat(){
  }
 }
 function saveChat(){try{localStorage.setItem("gf_chat_history",JSON.stringify(chatHistory.slice(-80)))}catch(e){}}
-async function askAI(prompt){
+async function askAI(prompt,options={}){
  const endpoint=(AI_ENDPOINT||DEFAULT_AI_ENDPOINT).trim();
- const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:CREATOR_IDENTITY+"\n\nIMPORTANT RESPONSE RULES: Answer the current request directly and completely. Do not add a greeting, creator-title salutation, welcome message, or system-status line unless the user is explicitly greeting you. Never say 'At your service' or 'What shall we build today?' as a default opening. For weather and other current facts, be honest if no live data source is connected.\n\nCURRENT REQUEST:\n"+prompt})});
- if(!response.ok)throw new Error("AI request failed ("+response.status+"). Check your Worker endpoint and browser connection.");
- const data=await response.json();
- const reply=data.reply??data.response??data.result??data.message;
- if(typeof reply!=="string"||!reply.trim())throw new Error("The AI returned an empty response. Check your Worker response format.");
- return reply.trim();
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),45000);
+ let conversation="";
+ if(options.includeHistory){
+  const prior=chatHistory.slice(-12,-1).filter(m=>m&&typeof m.content==="string");
+  conversation=prior.map(m=>(m.role==="assistant"?"GuptarFam AI":"User")+": "+m.content).join("\n").slice(-6500);
+ }
+ const message=CREATOR_IDENTITY+"\n\nIMPORTANT RESPONSE RULES: Answer the current request directly and completely. Do not add a greeting, creator-title salutation, welcome message, or system-status line unless the user is explicitly greeting you. Never say 'At your service' or 'What shall we build today?' as a default opening. For weather and other current facts, be honest if no live data source is connected."+(conversation?"\n\nRECENT CONVERSATION (for context only):\n"+conversation:"")+"\n\nCURRENT REQUEST:\n"+prompt;
+ try{
+  const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message}),signal:controller.signal,cache:"no-store"});
+  let data={};try{data=await response.json()}catch(e){}
+  if(!response.ok)throw new Error(data.error||data.details||("AI request failed ("+response.status+")."));
+  const reply=data.reply??data.response??data.result??data.message;
+  if(typeof reply!=="string"||!reply.trim())throw new Error(data.error||"The AI returned an empty response. Check the Worker response format.");
+  return reply.trim();
+ }catch(error){
+  if(error.name==="AbortError")throw new Error("The AI service took longer than 45 seconds. Try again.");
+  throw error;
+ }finally{clearTimeout(timeout);}
 }
 async function sendChat(){
  const input=byId("chatInput");const prompt=input.value.trim();if(!prompt)return;
@@ -362,7 +375,7 @@ async function sendChat(){
  addChatBubble(prompt,"user");chatHistory.push({role:"user",content:prompt});saveChat();addActivity("Asked GuptarFam AI","Just now");
  byId("sendBtn").disabled=true;byId("voiceStatus").textContent="Thinking…";
  const waiting=addChatBubble("One moment, Savage. I'm working on that…","ai");
- try{const reply=removeRepeatedGreeting(await askAI(prompt));waiting.textContent=reply;chatHistory.push({role:"assistant",content:reply});saveChat();if(voiceRepliesEnabled)speak(reply)}
+ try{const reply=removeRepeatedGreeting(await askAI(prompt,{includeHistory:true}));waiting.textContent=reply;chatHistory.push({role:"assistant",content:reply});saveChat();if(voiceRepliesEnabled)speak(reply)}
  catch(error){waiting.textContent="I couldn't reach the AI service. "+error.message+"\n\nCheck the Worker endpoint in Projects & Settings and confirm the Worker is online. Your dashboard is still running, but an AI response requires the backend connection.";showToast("AI connection needs checking.");}
  finally{byId("sendBtn").disabled=false;byId("voiceStatus").textContent=isListening?"Listening…":"Ready · Tap the microphone to speak";input.focus()}
 }
@@ -425,7 +438,7 @@ function downloadOutput(id,filename){const text=byId(id).textContent.trim();if(!
 byId("generateContent").addEventListener("click",()=>{const niche=byId("contentNiche").value.trim();if(!niche){showToast("Enter your niche or topic first.");return}runTool("Create content for a South African creator.\nPlatform: "+byId("contentPlatform").value+"\nContent type: "+byId("contentType").value+"\nNiche/topic: "+niche+"\nTone/audience: "+(byId("contentTone").value||"clear, engaging, beginner-friendly")+"\nExtra instructions: "+(byId("contentExtra").value||"none")+"\nGive a useful, original draft with clear structure. Avoid unsupported claims, and do not claim it has been published.","contentOutput")});
 byId("calculateRisk").addEventListener("click",()=>{const balance=Number(byId("riskBalance").value),pct=Number(byId("riskPercent").value),distance=Number(byId("riskDistance").value);if(!Number.isFinite(balance)||!Number.isFinite(pct)||!Number.isFinite(distance)||balance<0||pct<0||pct>100||distance<0){byId("riskOutput").textContent="Enter valid non-negative values. Risk percent must be between 0 and 100.";return}const amount=balance*pct/100;byId("riskOutput").textContent="Account balance: R"+balance.toLocaleString("en-ZA",{maximumFractionDigits:2})+"\nRisk percentage: "+pct+"%\nMaximum planned loss at stop-loss: R"+amount.toLocaleString("en-ZA",{maximumFractionDigits:2})+"\nStop-loss distance entered: "+distance+"\n\nThis is the risk amount only. It does not calculate lot size or account for spread, slippage, commissions or gaps."});
 byId("analyseMarket").addEventListener("click",()=>{runTool("Provide an educational market analysis checklist, not a prediction or trade signal.\nInstrument: "+byId("marketInstrument").value+"\nTimeframe: "+byId("marketTimeframe").value+"\nUser-provided observations: "+(byId("marketNotes").value.trim()||"None provided")+"\nSeparate observed facts from assumptions. Explain trend, key levels if supplied, possible scenarios, invalidation, risk management and what further data is needed. Do not invent live prices or guarantee profit.","marketOutput")});
-byId("generateEmail").addEventListener("click",()=>{const details=byId("emailDetails").value.trim();if(!details){showToast("Add the key details or original email first.");return}runTool("Draft an email only; do not send it.\nTask: "+byId("emailTask").value+"\nRecipient/context: "+byId("emailRecipient").value+"\nSubject: "+byId("emailSubject").value+"\nTone: "+byId("emailTone").value+"\nDetails/original email:\n"+details+"\nWrite a polished draft with a suitable subject if needed. Do not invent facts.","emailOutput")});
+byId("generateEmail").addEventListener("click",()=>{const details=byId("emailDetails").value.trim();if(!details){showToast("Add the key details or original email first.");return}runTool("Draft a complete email for the user to review. Do NOT send it. Start with a single line 'Subject: ...', then a blank line, then the email body. Do not add commentary outside the draft.\nTask: "+byId("emailTask").value+"\nRecipient/context: "+byId("emailRecipient").value+"\nSubject supplied by user: "+byId("emailSubject").value+"\nTone: "+byId("emailTone").value+"\nDetails/original email:\n"+details+"\nWrite a polished, natural email. Preserve all supplied facts, do not invent names, dates, promises or attachments. If replying, address the points in the original email.","emailOutput")});
 const GOOGLE_API_BASE="https://royal-sun-2085.kingsvg83.workers.dev";
 const GOOGLE_SESSION_KEY="gf_google_session",GOOGLE_EMAIL_KEY="gf_google_email";
 let gmailBusy=false;
