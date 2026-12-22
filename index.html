@@ -578,11 +578,7 @@ async function sendSelectedGmailReply(){
    method:"POST",headers:{"Content-Type":"application/json"},
    body:JSON.stringify({
     messageId:selectedGmailMessage.id,
-    threadId:selectedGmailMessage.threadId,
-    to,subject:selectedGmailMessage.subject||"Your message",
-    inReplyTo:selectedGmailMessage.rfcMessageId||"",
-    references:selectedGmailMessage.references||"",
-    body
+    reply:body
    })
   });
   if(!result.sent)throw new Error("Gmail did not confirm sending.");
